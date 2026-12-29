@@ -1,10 +1,10 @@
 {
   "name": "medsurvival-field-manual",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
-  "description": "MEDSURVIVAL 4.0 — manual de sobrevivência offline com modo SOS, mapa do Brasil embutido e estoque.",
+  "description": "MEDSURVIVAL 5.0 — manual de sobrevivência offline com modo SOS, mapa do Brasil embutido e estoque.",
   "scripts": {
-    "web:check": "node --check app.js && node --check field-library.js && node --check field-ui.js && node --check field-atlas.js && node --check field-oficina.js && node --check field-campo.js && node --check dados-mapa-base.js && node --check field-mapas.js && node --check field-extra.js && node --check field-saber.js && node --check field-sos.js && node --check sw.js",
+    "web:check": "node --check app.js && node --check field-library.js && node --check field-ui.js && node --check field-atlas.js && node --check field-oficina.js && node --check field-campo.js && node --check dados-mapa-base.js && node --check field-mapas.js && node --check field-extra.js && node --check field-saber.js && node --check field-sos.js && node --check field-shell.js && node --check sw.js",
     "test": "node --test tests/calculos.test.cjs",
     "web:build": "node scripts/build-www.cjs",
     "native:add:android": "cap add android",

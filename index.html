@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0b08">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1f2417">
+<meta name="color-scheme" content="dark light">
 <meta name="description" content="Manual offline de primeiros socorros, navegação e sobrevivência em campo.">
 <meta name="application-name" content="MEDSURVIVAL">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -13,75 +13,43 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MEDSURVIVAL">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/b612-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/stencil-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <title>MEDSURVIVAL — Manual de campo offline</title>
 </head>
 <body>
+<script>try{document.documentElement.dataset.luz=JSON.parse(localStorage.getItem("ms-luz"))||"noite"}catch(e){document.documentElement.dataset.luz="noite"}</script>
 <header>
-  <div class="brand"><span class="mark">✚</span><div><b>MEDSURVIVAL</b><small>MANUAL DE CAMPO</small></div></div>
-  <span id="connection" class="pill">Verificando conexão…</span>
+  <button id="voltar" class="hbt" type="button" aria-label="Voltar" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <h1 id="titulo">Medsurvival</h1>
+  <button id="luzBt" class="hbt" type="button" aria-label="Modo de luz" aria-expanded="false" aria-controls="luz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
 </header>
 <main>
-  <section class="hero">
-    <p class="eyebrow">CONHECIMENTO • PREPARAÇÃO • SEGURANÇA</p>
-    <h1>Esteja preparado.<br><em>Mesmo sem sinal.</em></h1>
-    <p>Atlas de conhecimentos para sobrevivência, autossuficiência e reconstrução comunitária — com prioridade offline.</p>
-    <div class="actions">
-      <button id="locate" class="primary">◎ Obter coordenadas GPS</button>
-      <button id="install" class="secondary" hidden>Instalar aplicativo</button>
-    </div>
-    <div id="location" class="location" aria-live="polite">GPS aguardando autorização.</div>
-  </section>
-
-  <section class="section field-tools">
-    <div class="section-head"><div><p class="eyebrow">NAVEGAÇÃO DE CAMPO</p><h2>Orientação e posição</h2></div><span class="field-chip">SEM REDE</span></div>
-    <div class="nav-grid">
-      <div class="panel compass-panel">
-        <div class="panel-kicker">BÚSSOLA DIGITAL</div>
-        <div class="compass" id="compass" aria-label="Bússola sem leitura ainda"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">O</span><div class="needle" id="needle"><i></i><b></b></div><div class="compass-center">✚</div></div></div>
-        <div class="bearing" id="bearing">—° <small>aguardando sensor</small></div>
-        <button id="enableCompass" class="tool-button">Ativar bússola</button>
-        <p class="muted">Precisa de sensor de orientação no aparelho. Em alguns iPhones, o Safari pedirá permissão.</p>
-      </div>
-      <div class="panel map-panel">
-        <div class="panel-kicker">CARTOGRAFIA</div>
-        <div class="field-map" role="img" aria-label="Painel ilustrativo. Não mostra terreno, relevo nem rotas reais."><span class="map-n">N ↑</span><span class="map-caption">SEM DADOS DE TERRENO</span></div>
-        <b>Mapas por região</b>
-        <p class="muted">Importe mapas vetoriais regionais antes da expedição. O MEDSURVIVAL não inventa ruas, trilhas ou relevo quando não há dados cartográficos.</p>
-        <a class="tool-button secondary-tool map-anchor" href="#mapLibrary">Abrir biblioteca de mapas ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section quick-search">
-    <div class="section-head"><div><p class="eyebrow">ACESSO RÁPIDO</p><h2>Pesquisar no manual</h2></div><span class="field-chip">FUNCIONA OFFLINE</span></div>
-    <label class="sr-only" for="guideSearch">Pesquisar guias</label>
-    <input id="guideSearch" type="search" placeholder="Ex.: como tratar queimadura?" autocomplete="off">
+  <section class="section quick-search" data-tema="inicio">
+    <label class="sr-only" for="guideSearch">Pesquisar em todo o manual</label>
+    <input id="guideSearch" type="search" placeholder="Buscar: queimadura, água, fogo" autocomplete="off">
     <div id="searchResults" class="articles" aria-live="polite"></div>
   </section>
 
-  <section class="section">
-    <div class="section-head"><div><p class="eyebrow">CONSULTA RÁPIDA</p><h2>Manual de campo</h2></div></div>
-    <div class="tiles">
-      <button class="tile" data-category="firstaid"><span>＋</span><b>Primeiros socorros</b><small>Hemorragias, queimaduras e emergências</small></button>
-      <button class="tile" data-category="splints"><span>▱</span><b>Talas e imobilização</b><small>Cuidados seguros em suspeita de fratura</small></button>
-      <button class="tile" data-category="nature"><span>❧</span><b>Plantas e natureza</b><small>Identificação, riscos e toxicidade</small></button>
-      <button class="tile" data-category="survival"><span>⌖</span><b>Sobrevivência</b><small>Água, abrigo e orientação</small></button>
+  <section class="section" id="situacao" data-tema="inicio" aria-label="Situação">
+    <div class="placa">
+      <div class="placa-pos"><small>Posição (UTM)</small><b id="sitPos">Sem posição</b><span id="location" aria-live="polite">Toque em Obter posição. Funciona sem internet.</span></div>
+      <button id="locate" class="tool-button" type="button">Obter posição</button>
+      <dl><div><dt>Luz do dia</dt><dd id="sitLuz">Precisa da posição</dd></div><div><dt>Internet</dt><dd id="connection">Verificando</dd></div></dl>
     </div>
+    <button id="install" class="tool-button" type="button" hidden>Instalar no aparelho</button>
   </section>
 
-  <section class="section">
-    <div class="section-head"><div><p class="eyebrow">SUA REGIÃO</p><h2>Localização e mapa</h2></div></div>
-    <div class="panel">
-      <p id="coords">Coordenadas ainda não obtidas.</p>
-      <p class="muted" id="gpsAccuracy">A localização pode funcionar sem internet, dependendo do aparelho e da recepção dos satélites.</p>
-      <p class="muted">O GPS pode determinar coordenadas sem internet. O mapa visual depende de conexão, a menos que os dados daquela área tenham sido baixados previamente.</p>
-      <a id="maplink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Abrir mapa online ↗</a>
-    </div>
+  <section class="section field-tools">
+    <div class="section-head"><div><h2>Orientação e posição</h2></div></div>
+    <div class="nav-grid"></div>
   </section>
+
+
 
   <section class="section map-library" id="mapLibrary">
-    <div class="section-head"><div><p class="eyebrow">CARTOGRAFIA OFFLINE</p><h2>Biblioteca de mapas</h2></div><span class="field-chip">DADOS LOCAIS</span></div>
+    <div class="section-head"><div><h2>Biblioteca de mapas</h2></div></div>
     <div class="panel">
       <p>Importe um arquivo GeoJSON de uma região para visualizar seus limites, trilhas e pontos sem internet. O arquivo fica armazenado neste aparelho.</p>
       <div class="region-picker">
@@ -89,7 +57,7 @@
         <div class="region-controls"><select id="regionPreset" class="map-select"><option value="world">Mundo inteiro · países</option><option value="brazil">Brasil · estados</option><option value="ceara">Ceará · municípios</option></select><button id="downloadRegionPreset" class="tool-button" type="button">Baixar região selecionada</button></div>
         <p class="muted">Os pacotes prontos disponíveis nesta edição são limites administrativos. Para outros países e continentes, use o mapa mundial ou importe um GeoJSON local da área desejada.</p>
       </div>
-      <div class="map-import-row"><button id="downloadWorldMap" class="tool-button" type="button">↓ Baixar mapa mundial</button><button id="downloadBrazilMap" class="tool-button" type="button">↓ Baixar estados do Brasil</button><button id="downloadCearaMap" class="tool-button" type="button">↓ Baixar municípios do Ceará</button><label class="tool-button import-label" for="mapFile">＋ Importar GeoJSON</label><input id="mapFile" type="file" accept=".geojson,.json,application/geo+json,application/json"><button id="exportMap" class="tool-button secondary-tool" type="button" disabled>Exportar cópia</button><button id="deleteMap" class="tool-button secondary-tool" type="button" disabled>Apagar selecionado</button></div>
+      <div class="map-import-row"><button id="downloadWorldMap" class="tool-button" type="button">↓ Baixar mapa mundial</button><button id="downloadBrazilMap" class="tool-button" type="button">↓ Baixar estados do Brasil</button><button id="downloadCearaMap" class="tool-button" type="button">↓ Baixar municípios do Ceará</button><label class="tool-button secondary-tool import-label" for="mapFile">Importar GeoJSON</label><input id="mapFile" type="file" accept=".geojson,.json,application/geo+json,application/json"><button id="exportMap" class="tool-button secondary-tool" type="button" disabled>Exportar cópia</button><button id="deleteMap" class="tool-button secondary-tool" type="button" disabled>Apagar selecionado</button></div>
       <label class="map-select-label" for="mapSelect">Mapas guardados neste aparelho</label><select id="mapSelect" class="map-select" disabled><option value="">Nenhum pacote importado</option></select>
       <div id="mapStatus" class="muted" role="status" aria-live="polite">Nenhum mapa regional importado.</div>
       <div class="offline-map-wrap"><canvas id="offlineMap" aria-label="Visualização do mapa regional importado"></canvas><div id="mapEmpty" class="map-empty">AGUARDANDO PACOTE CARTOGRÁFICO<br><small>Baixe ou importe um pacote GeoJSON para visualizar a região.</small></div></div>
@@ -100,8 +68,8 @@
 
 
   <section class="section" id="botanica">
-    <div class="section-head"><div><p class="eyebrow">BOTÂNICA DE CAMPO · BRASIL</p><h2>Plantas: reconhecer antes de usar</h2></div><span class="field-chip">GUIA OFFLINE</span></div>
-    <div class="danger-panel"><b>REGRA DE SEGURANÇA</b><p>Fotografia, nome popular ou semelhança não confirmam uma espécie. Não coma, faça chá, passe na pele nem use medicinalmente uma planta silvestre com base apenas neste aplicativo. As fichas abaixo são referências educativas de espécies cultivadas conhecidas, não uma autorização para coleta ou consumo na natureza.</p></div>
+    <div class="section-head"><div><h2>Plantas: reconhecer antes de usar</h2></div></div>
+    <div class="danger-panel"><b>Regra de segurança</b><p>Fotografia, nome popular ou semelhança não confirmam uma espécie. Não coma, faça chá, passe na pele nem use medicinalmente uma planta silvestre com base apenas neste aplicativo. As fichas abaixo são referências educativas de espécies cultivadas conhecidas, não uma autorização para coleta ou consumo na natureza.</p></div>
     <div class="filter-row" aria-label="Filtrar plantas"><button type="button" data-plant-filter="all" aria-pressed="true">Todas</button><button type="button" data-plant-filter="food" aria-pressed="false">Alimentícias cultivadas</button><button type="button" data-plant-filter="toxic" aria-pressed="false">Tóxicas</button></div>
     <div class="module-grid" id="plantCards">
       <article class="field-card plant-card" data-kind="food"><div class="plant-visual" role="img" aria-label="Ilustração botânica esquemática de bananeira"><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M108 119 Q101 68 109 27" stroke="#8b7048" stroke-width="8" fill="none"/><path d="M108 40 Q42 4 17 34 Q61 58 108 45 M110 42 Q130 1 202 13 Q176 47 110 48 M108 54 Q48 35 29 72 Q74 83 110 59 M111 57 Q155 27 204 57 Q162 84 111 63" fill="#4d8150" stroke="#315c3b" stroke-width="2"/><path d="M108 119 Q88 126 65 123 M108 119 Q131 128 158 122" stroke="#8b7048" stroke-width="3" fill="none"/></svg></div><span class="plant-tag">ALIMENTÍCIA · CULTIVADA</span><h3>Bananeira <i>(Musa</i> spp.)</h3><p>Fruto comestível de variedades cultivadas. Folhas podem ser usadas como embalagem culinária, não como alimento cru.</p><details><summary>Ficha de campo</summary><ul><li><b>Reconhecimento:</b> planta herbácea grande, folhas muito largas e nervura central forte; pseudocaule formado pelas bainhas foliares.</li><li><b>Parte alimentar:</b> banana madura ou verde conforme a variedade e preparo culinário.</li><li><b>Cuidados:</b> não confundir com outras plantas de folhas largas; confirme a espécie e a origem do fruto.</li></ul></details></article>
@@ -119,15 +87,15 @@
   </section>
 
   <section class="section" id="cultivo">
-    <div class="section-head"><div><p class="eyebrow">AUTOSSUFICIÊNCIA · AGRICULTURA</p><h2>Guia de cultivo e produção de alimentos</h2></div><span class="field-chip">PASSO A PASSO</span></div>
+    <div class="section-head"><div><h2>Guia de cultivo e produção de alimentos</h2></div></div>
     <div class="panel"><ol class="step-list"><li><b>Escolha espécies adequadas ao clima.</b><br>Prefira sementes ou mudas identificadas, de origem confiável e adaptadas ao bioma. No Nordeste semiárido, planeje a disponibilidade de água e sombra.</li><li><b>Escolha o local.</b><br>Observe insolação, drenagem, vento, acesso à água e distância de fossas, esgoto, lixo e áreas contaminadas. Não cultive alimento em solo de origem desconhecida.</li><li><b>Prepare recipientes ou canteiros.</b><br>Use vasos com furos de drenagem ou canteiros em solo conhecido. Não despeje entulho, óleo ou produtos químicos no substrato.</li><li><b>Prepare o substrato.</b><br>Use terra limpa e composto orgânico bem curtido. Misture material que favoreça drenagem; não use fezes humanas ou esterco fresco em hortaliças.</li><li><b>Plante na profundidade correta.</b><br>Siga a embalagem ou orientação agronômica da espécie. Sementes muito profundas podem não germinar; mudas devem ficar firmes sem enterrar o colo.</li><li><b>Regue com critério.</b><br>Umedeça a zona das raízes sem encharcar. Regue de manhã cedo ou no fim da tarde; ajuste conforme clima, vaso e espécie. Água de qualidade duvidosa não deve ser usada em alimentos.</li><li><b>Cuide e monitore.</b><br>Retire plantas invasoras, observe manchas, pragas e sinais de deficiência. Prefira manejo integrado; não aplique pesticidas improvisados ou misturas caseiras.</li><li><b>Colha e armazene com higiene.</b><br>Colha apenas a espécie confirmada, lave com água potável e descarte partes deterioradas. Registre data, variedade e origem da muda.</li></ol></div>
     <div class="module-grid"><article class="field-card"><h3>Começo simples em vasos</h3><p><b>Manjericão, cebolinha e coentro</b> são exemplos de ervas culinárias cultiváveis em recipientes, desde que identificadas e produzidas em substrato limpo.</p><p>Use vaso com drenagem, luz compatível com a espécie e colheita moderada para permitir rebrote.</p></article><article class="field-card"><h3>Horta de ciclo curto</h3><p><b>Alface, rúcula e rabanete</b> podem ser opções em condições adequadas de temperatura e água. Em calor intenso, escolha variedades adaptadas e proteja do sol mais forte.</p><p>Evite irrigação com água contaminada e lave utensílios entre canteiros.</p></article><article class="field-card"><h3>Produção resiliente</h3><p>Combine espécies de ciclos diferentes, mantenha sementes etiquetadas e registre germinação, irrigação e colheita. Faça compostagem apenas com resíduos vegetais apropriados e processo controlado.</p></article></div>
     <div class="warning-panel"><b>Não improvise fitoterápicos.</b> Cultivar uma planta não significa que ela seja medicinal, segura ou adequada para tratar ferimentos, infecções, febre ou intoxicações. O app não fornece receitas de medicamentos naturais.</div>
   </section>
 
   <section class="section" id="acampamento">
-    <div class="section-head"><div><p class="eyebrow">HABILIDADES DE CAMPO</p><h2>Pequenos acampamentos</h2></div><span class="field-chip">BAIXO IMPACTO</span></div>
-    <div class="module-grid"><article class="field-card"><div class="camp-icon">⛺</div><h3>1. Escolha do local</h3><ul><li>Use área autorizada, acampamento existente e superfície resistente.</li><li>Evite leitos secos, baixadas sujeitas a enxurradas, margens frágeis, encostas instáveis, árvores com galhos mortos e áreas de animais.</li><li>Não acampe em propriedade privada ou área protegida sem autorização.</li><li>Mantenha distância segura de rios e lagos conforme regras locais; não durma em locais que possam alagar.</li></ul></article><article class="field-card"><div class="camp-icon">🛖</div><h3>2. Abrigo simples</h3><ul><li>Uma barraca leve ou tarp próprio é mais seguro do que cortar galhos para construir abrigo.</li><li>Estique a cobertura para escoar chuva e deixe ventilação para reduzir condensação.</li><li>Use isolante entre o corpo e o solo; mantenha roupa seca e saco de dormir adequado à temperatura.</li><li>Não cave valas, não corte árvores e não amarre cordas em plantas frágeis.</li></ul></article><article class="field-card"><div class="camp-icon">💧</div><h3>3. Água e cozinha</h3><ul><li>Separe água potável de água para lavar utensílios.</li><li>Use fogareiro estável ao ar livre, longe da barraca e de materiais inflamáveis.</li><li>Nunca use fogareiro, churrasqueira ou braseiro dentro da barraca: risco de monóxido de carbono e incêndio.</li><li>Armazene comida fechada e longe de animais; não alimente a fauna.</li></ul></article><article class="field-card"><div class="camp-icon">🎒</div><h3>4. Kit compacto</h3><ul><li>Abrigo, isolante e proteção contra chuva.</li><li>Água suficiente e método confiável de tratamento.</li><li>Comida embalada, lanterna, apito e mapa físico com bússola.</li><li>Estojo de primeiros socorros, medicamentos pessoais e roupas em camadas.</li><li>Saco para trazer todo o lixo de volta.</li></ul></article></div>
+    <div class="section-head"><div><h2>Pequenos acampamentos</h2></div></div>
+    <div class="module-grid"><article class="field-card"><h3>1. Escolha do local</h3><ul><li>Use área autorizada, acampamento existente e superfície resistente.</li><li>Evite leitos secos, baixadas sujeitas a enxurradas, margens frágeis, encostas instáveis, árvores com galhos mortos e áreas de animais.</li><li>Não acampe em propriedade privada ou área protegida sem autorização.</li><li>Mantenha distância segura de rios e lagos conforme regras locais; não durma em locais que possam alagar.</li></ul></article><article class="field-card"><h3>2. Abrigo simples</h3><ul><li>Uma barraca leve ou tarp próprio é mais seguro do que cortar galhos para construir abrigo.</li><li>Estique a cobertura para escoar chuva e deixe ventilação para reduzir condensação.</li><li>Use isolante entre o corpo e o solo; mantenha roupa seca e saco de dormir adequado à temperatura.</li><li>Não cave valas, não corte árvores e não amarre cordas em plantas frágeis.</li></ul></article><article class="field-card"><h3>3. Água e cozinha</h3><ul><li>Separe água potável de água para lavar utensílios.</li><li>Use fogareiro estável ao ar livre, longe da barraca e de materiais inflamáveis.</li><li>Nunca use fogareiro, churrasqueira ou braseiro dentro da barraca: risco de monóxido de carbono e incêndio.</li><li>Armazene comida fechada e longe de animais; não alimente a fauna.</li></ul></article><article class="field-card"><h3>4. Kit compacto</h3><ul><li>Abrigo, isolante e proteção contra chuva.</li><li>Água suficiente e método confiável de tratamento.</li><li>Comida embalada, lanterna, apito e mapa físico com bússola.</li><li>Estojo de primeiros socorros, medicamentos pessoais e roupas em camadas.</li><li>Saco para trazer todo o lixo de volta.</li></ul></article></div>
     <div class="field-chapters">
       <details class="field-chapter" open><summary>Planejamento antes da saída</summary><div><p><b>Defina o objetivo e os limites.</b> Comece por um acampamento curto, em área autorizada e conhecida, com adulto/responsável e companhia. Não faça expedição sozinho. Confira previsão do tempo, alertas de chuva, calor, vento e incêndio, regras da unidade de conservação e restrições de acesso.</p><ul><li>Compartilhe com um responsável o destino, trajeto, nomes do grupo, horário de retorno e plano alternativo.</li><li>Estime duração, água e comida por pessoa, incluindo reserva razoável para atrasos sem carregar peso excessivo.</li><li>Confira calçados já amaciados, roupas adequadas, proteção solar, repelente conforme rótulo e medicamentos pessoais.</li><li>Adie a saída se houver alerta meteorológico, risco de cheia, incêndio, doença ou equipamento essencial faltando.</li></ul></div></details>
       <details class="field-chapter"><summary>Leitura do terreno e escolha do acampamento</summary><div><ul><li>Prefira terreno firme, resistente, relativamente plano e já utilizado para camping.</li><li>Evite leitos de rios (inclusive secos), baixadas, ravinas, encostas, barrancos, margens frágeis e depressões onde a água pode se acumular.</li><li>Observe árvores inclinadas, galhos mortos, pedras soltas, formigueiros, colmeias, tocas e trilhas de animais. Afaste-se sem tocar ou bloquear passagens.</li><li>Não fique sob árvores isoladas durante tempestades; saia de áreas abertas e de água ao ouvir trovões e procure abrigo seguro em construção fechada ou veículo rígido.</li><li>Respeite distâncias legais de água e áreas de proteção. Não altere margens nem retire vegetação.</li></ul></div></details>
@@ -141,7 +109,7 @@
   </section>
 
   <section class="section" id="conhecimento">
-    <div class="section-head"><div><p class="eyebrow">BIBLIOTECA DE CONHECIMENTO</p><h2>Da sobrevivência à autossuficiência</h2></div></div>
+    <div class="section-head"><div><h2>Da sobrevivência à autossuficiência</h2></div></div>
     <div class="field-chapters">
       <details class="field-chapter" open><summary>Etapa 1 · Sobrevivência imediata e estabilidade</summary><div><p>O primeiro objetivo não é construir uma comunidade: é reduzir perigos, preservar a saúde e organizar recursos.</p><ul><li><b>Segurança:</b> identifique riscos ambientais e não entre em estruturas danificadas, áreas alagadas ou locais com fumaça, vazamento ou fiação caída.</li><li><b>Prioridades:</b> atendimento a ferimentos graves, abrigo climático, água segura, alimentação, higiene e comunicação.</li><li><b>Inventário:</b> registre quantidade, validade, condição e localização de água, alimentos, medicamentos, ferramentas e baterias.</li><li><b>Plano:</b> estabeleça tarefas, horários de revisão, critérios para abandonar um local e pontos de encontro seguros.</li></ul></div></details>
       <details class="field-chapter"><summary>Etapa 2 · Água, saneamento e saúde pública</summary><div><ul><li>Calcule consumo por pessoa e reserve água para beber, preparar alimentos e higiene essencial.</li><li>Proteja a fonte e os recipientes contra fezes, animais, combustíveis, pesticidas e escoamento de enchentes.</li><li>Use tratamento validado para riscos microbiológicos; não confunda água visualmente limpa com água potável.</li><li>Fervura não remove contaminantes químicos. Água com odor de combustível, salinidade ou suspeita industrial deve ser evitada.</li><li>Separe água potável, água de limpeza e águas residuais. Planeje lavagem das mãos, banheiro, descarte e controle de vetores.</li><li>Organize primeiros socorros, prevenção de doenças, ventilação e isolamento de pessoas com sintomas contagiosos sem estigmatização.</li></ul></div></details>
@@ -157,10 +125,8 @@
 
   <section class="section civilization-atlas" id="atlas-civilizacao">
     <div class="atlas-cover">
-      <p class="eyebrow">DOS FUNDAMENTOS À RECONSTRUÇÃO</p>
       <h2>Atlas de reconstrução civilizacional</h2>
       <p>Conhecimento organizado como um manual técnico ilustrado: entender sistemas, começar em pequena escala, medir resultados e só então ampliar.</p>
-      <div class="atlas-stamp">CADERNO 01 · EDIÇÃO DE CAMPO · PT-BR</div>
     </div>
     <div class="atlas-intro"><b>Princípio de projeto</b><p>Uma comunidade resiliente depende de sistemas interligados. Água segura, saneamento, alimento, energia, abrigo, ferramentas, saúde, educação e cooperação devem ser planejados em conjunto — não como soluções isoladas.</p></div>
     <div class="atlas-grid">
@@ -178,12 +144,12 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><div><p class="eyebrow">PREPARAÇÃO</p><h2>Checklist de expedição</h2></div><span class="field-chip">SALVO NO APARELHO</span></div>
+    <div class="section-head"><div><h2>Checklist de expedição</h2></div></div>
     <div class="panel"><p class="muted">Marque os itens antes de sair. O progresso fica salvo neste aparelho.</p><div id="prepChecklist" class="checklist"></div><button id="resetChecklist" class="tool-button secondary-tool">Reiniciar checklist</button></div>
   </section>
 
   <section class="section">
-    <div class="section-head"><div><p class="eyebrow">REGISTRO LOCAL</p><h2>Diário de campo</h2></div><span class="field-chip">SALVO NO APARELHO</span></div>
+    <div class="section-head"><div><h2>Diário de campo</h2></div></div>
     <div class="panel field-log">
       <label for="logEntry"><b>Anotações da expedição</b></label>
       <textarea id="logEntry" rows="4" placeholder="Registre observações, condições do tempo, água disponível, trilha e ocorrências..."></textarea>
@@ -194,27 +160,23 @@
   </section>
 
   <section class="section" id="dataBackup">
-    <div class="section-head"><div><p class="eyebrow">PROTEÇÃO DOS REGISTROS</p><h2>Backup e restauração</h2></div><span class="field-chip">OFFLINE</span></div>
+    <div class="section-head"><div><h2>Backup e restauração</h2></div></div>
     <div class="panel">
       <p>Crie uma cópia dos registros guardados neste aparelho ou restaure um backup MEDSURVIVAL. A operação funciona sem internet.</p>
-      <div class="log-actions"><button id="exportBackup" class="tool-button" type="button">↓ Exportar backup</button><button id="chooseBackup" class="tool-button secondary-tool" type="button">↑ Restaurar backup</button></div>
+      <div class="log-actions"><button id="exportBackup" class="tool-button" type="button">Exportar backup</button><button id="chooseBackup" class="tool-button secondary-tool" type="button">Restaurar backup</button></div>
       <input id="backupFile" type="file" accept=".json,application/json" hidden>
-      <p id="backupStatus" class="muted" aria-live="polite">Inclui ficha médica, estoque, diário, checklist, pontos salvos, trilha e preferências. O arquivo não tem senha: guarde em lugar seguro. Novos backups incluem verificação SHA-256; backups antigos continuam aceitos após validação estrutural. Mapas GeoJSON da biblioteca devem ser exportados separadamente na área Cartografia.</p>
+      <p id="backupStatus" class="muted" aria-live="polite">Inclui ficha médica, estoque, diário, checklist, pontos salvos, trilha e preferências. O arquivo não tem senha: guarde em lugar seguro. Novos backups incluem verificação SHA-256; backups antigos continuam aceitos após validação estrutural. Mapas GeoJSON da biblioteca devem ser exportados em Navegar, Mapas GeoJSON.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-head"><div><p class="eyebrow">CONTEÚDO DISPONÍVEL NESTA VERSÃO</p><h2>Guias essenciais</h2></div></div>
-    <div id="articles" class="articles"></div>
-  </section>
 
   <section class="notice">
     <b>Quando estiver isolado e sem comunicação</b>
     <p>Priorize a segurança do local, avalie a consciência e a respiração, controle sangramentos graves, proteja a pessoa do frio ou calor e evite movimentá-la sem necessidade. Preserve a bateria e procure um caminho seguro para alcançar ajuda quando for possível. Este manual é educativo e não substitui treinamento prático.</p>
   </section>
 </main>
-<section class="section sources"><div class="section-head"><div><p class="eyebrow">TRANSPARÊNCIA</p><h2>Fontes e limites</h2></div></div><div class="panel"><p>Os guias são educativos e resumidos para consulta offline. Procedimentos avançados exigem treinamento prático. Quando houver internet, procure atendimento profissional e siga orientações locais.</p><ul><li><a href="https://www.webambiente.cnptia.embrapa.br/publico/especies.xhtml" target="_blank" rel="noopener">Embrapa — espécies nativas, identificação, distribuição e produção de mudas</a></li><li><a href="https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/370872" target="_blank" rel="noopener">Embrapa — guia de identificação de plantas tóxicas</a></li><li><a href="https://www.lnt.org/pt/why/7-principles/" target="_blank" rel="noopener">Não Deixe Rastros — princípios de acampamento de mínimo impacto</a></li><li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/faq/faq" target="_blank" rel="noopener">Ministério da Saúde — acidentes ofídicos</a></li><li><a href="https://www.who.int/news-room/questions-and-answers/item/cholera-outbreaks" target="_blank" rel="noopener">OMS — água segura e tratamento doméstico</a></li><li><a href="https://www.gov.br/saude/pt-br/composicao/saes/samu-192" target="_blank" rel="noopener">Ministério da Saúde — SAMU 192</a></li></ul><p class="muted">Links externos só abrem com conexão. Conteúdo educativo; revisão clínica profissional independente ainda necessária antes de qualquer distribuição pública.</p></div></section>
-<footer>MEDSURVIVAL · Versão 4.0 · Conteúdo educativo</footer>
+<section class="section sources" id="fontes"><div class="section-head"><div><h2>Fontes e limites</h2></div></div><div class="panel"><p>Os guias são educativos e resumidos para consulta offline. Procedimentos avançados exigem treinamento prático. Quando houver internet, procure atendimento profissional e siga orientações locais.</p><ul><li><a href="https://www.webambiente.cnptia.embrapa.br/publico/especies.xhtml" target="_blank" rel="noopener">Embrapa — espécies nativas, identificação, distribuição e produção de mudas</a></li><li><a href="https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/370872" target="_blank" rel="noopener">Embrapa — guia de identificação de plantas tóxicas</a></li><li><a href="https://www.lnt.org/pt/why/7-principles/" target="_blank" rel="noopener">Não Deixe Rastros — princípios de acampamento de mínimo impacto</a></li><li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/faq/faq" target="_blank" rel="noopener">Ministério da Saúde — acidentes ofídicos</a></li><li><a href="https://www.who.int/news-room/questions-and-answers/item/cholera-outbreaks" target="_blank" rel="noopener">OMS — água segura e tratamento doméstico</a></li><li><a href="https://www.gov.br/saude/pt-br/composicao/saes/samu-192" target="_blank" rel="noopener">Ministério da Saúde — SAMU 192</a></li></ul><p class="muted">Links externos só abrem com conexão. Conteúdo educativo; revisão clínica profissional independente ainda necessária antes de qualquer distribuição pública.</p></div></section>
+<footer>Medsurvival 5.0. Conteúdo educativo, não substitui atendimento.</footer>
 <dialog id="articleDialog"><button class="close" id="closeDialog" aria-label="Fechar">×</button><div id="articleContent"></div></dialog>
 <script src="app.js"></script>
 <script src="field-library.js"></script>
@@ -227,5 +189,6 @@
 <script src="field-extra.js"></script>
 <script src="field-saber.js"></script>
 <script src="field-sos.js"></script>
+<script src="field-shell.js"></script>
 </body>
 </html>

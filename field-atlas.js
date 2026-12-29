@@ -153,13 +153,10 @@ guides.forEach(g=>{if(EX[g.id]&&!g.body.includes('data-ex'))g.body+='<div data-e
 
 /* ---------- Renderização ---------- */
 const lesson=(x,i)=>`<details class="les"><summary><span class="chip">${x.tag}</span><b>${x.t}</b><small>${x.time}</small></summary><div class="lb"><p class="why">${x.why}</p><figure class="figw">${x.fig}<figcaption>${x.cap}</figcaption></figure><div class="leg"><b>Legenda</b><ol>${x.leg.map(a=>`<li>${a}</li>`).join('')}</ol></div><h4>Passo a passo</h4><ol class="stp">${x.st.map(a=>`<li>${a}</li>`).join('')}</ol><div class="two"><div class="bad"><b>Erros comuns</b><ul>${x.bad.map(a=>`<li>${a}</li>`).join('')}</ul></div><div class="hlp"><b>Quando buscar ajuda</b><p>${x.help}</p></div></div></div></details>`;
-const mk=(tab,items,nav)=>{if(!items.length)return;const s=document.createElement('section');s.className='section atl';s.dataset.t=tab;if(nav)s.dataset.n=nav;s.innerHTML=`<div class="section-head"><div><p class="eyebrow">ATLAS ILUSTRADO</p><h2>Diagramas com passo a passo</h2></div><span class="field-chip">${items.length} ${items.length===1?'LIÇÃO':'LIÇÕES'}</span></div><p class="muted">Cada lição traz a figura rotulada, a legenda numerada, os passos, os erros mais comuns e quando buscar ajuda. Conteúdo educativo: não substitui curso prático.</p>${items.map(lesson).join('')}`;if(tab==='navegar'&&$('.field-tools'))$('.field-tools').after(s);else{const ref=document.querySelector(`[data-t~="${tab}"]`);ref?ref.before(s):$('main').append(s)}};
+const mk=(tab,items)=>{if(!items.length)return;const s=document.createElement('section');s.className='section atl';s.id='licoes-'+tab;s.innerHTML=`${items.map(lesson).join('')}`;$('main').append(s)};
 mk('medicina',L.filter(x=>x.tab==='medicina'));
-mk('navegar',L.filter(x=>x.tab==='navegar'),'bussola');
+mk('navegar',L.filter(x=>x.tab==='navegar'));
 mk('abrigo',L.filter(x=>x.tab==='abrigo'));
 mk('plantas',L.filter(x=>x.tab==='plantas'));
 
-/* ---------- Correção: seções que apareciam em todas as abas ---------- */
-const a=document.getElementById('atlas-civilizacao');if(a&&!a.dataset.t)a.dataset.t='abrigo';
-const b=document.getElementById('dataBackup');if(b&&!b.dataset.t){b.dataset.t='mais';b.dataset.m='backup'}
 })();

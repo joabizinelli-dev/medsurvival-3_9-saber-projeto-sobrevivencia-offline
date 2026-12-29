@@ -1,3 +1,11 @@
+VERSÃO 5.0 — VISUAL DE CAMPO (29/12/2026)
+- Front end refeito: styles.css escrito do zero (um arquivo só, sem camadas antigas) e fontes próprias em fonts/ (B612 e Big Shoulders Stencil, licença OFL), guardadas para uso offline.
+- Organização: 5 abas (Início, Medicina, Campo, Navegar, Mais). Cada aba é uma lista de temas e cada tema abre em sua própria tela. Plantas e Abrigo viraram Campo; Mapas entrou em Navegar. Links antigos (#plantas, #abrigo, #mapas) continuam valendo.
+- Três modos de luz: Noite, Sol forte e Luz vermelha. A escolha fica salva no aparelho.
+- Navegação em field-shell.js (carregar por último). Cache: medsurvival-v50.
+- Removidos: emojis, textura, vidro, brilhos, cartões repetidos e o botão de economia de bateria (só desligava efeitos visuais que não existem mais).
+- Dados e conteúdo mantidos. NÃO testado em iPhone/Android físico.
+
 VERSÃO 4.0 — REPAGINADA (29/12/2026)
 NOVO
 - Botão SOS em todas as telas (field-sos.js): 14 emergências em passos curtos, ligações 192/193/190/199, ritmo de RCP (110/min, 30:2), hora do torniquete, sinal SOS por luz e som, posição por SMS e ficha médica.

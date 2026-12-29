@@ -25,40 +25,19 @@ const CATS={firstaid:"Primeiros socorros",splints:"Talas e imobilização",natur
 const $=s=>document.querySelector(s),dlg=$("#articleDialog"),box=$("#articleContent");
 function card(g,fn){const el=document.createElement("button");el.type="button";el.className="article";el.innerHTML=`<span class="tag">${g.tag}</span><span class="t">${g.title}</span><span class="d">${g.desc}</span>`;el.addEventListener("click",fn);return el}
 function show(){if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-function openGuide(g,back){box.innerHTML=`<div class="content"><span class="tag">${g.tag}</span>${g.body}</div>`;if(back){const b=document.createElement("button");b.type="button";b.className="back";b.textContent="← "+CATS[g.cat];b.onclick=()=>openCategory(g.cat);box.prepend(b)}show()}
+function openGuide(g,back){box.innerHTML=`<div class="content"><span class="tag">${g.tag}</span>${g.body}</div>`;if(back){const b=document.createElement("button");b.type="button";b.className="back";b.textContent="Ver tudo em "+CATS[g.cat];b.onclick=()=>openCategory(g.cat);box.prepend(b)}show()}
 function openCategory(c){const list=guides.filter(g=>g.cat===c);box.innerHTML=`<div class="content"><span class="tag">${CATS[c]}</span><h2>${CATS[c]}</h2></div>`;const w=document.createElement("div");w.className="articles one";list.forEach(g=>w.appendChild(card(g,()=>openGuide(g,true))));box.appendChild(w);if(!list.length){const m=document.createElement("p");m.className="muted";m.textContent="Mais guias desta categoria serão adicionados nas próximas versões.";box.appendChild(m)}show()}
-guides.forEach(g=>$("#articles").appendChild(card(g,()=>openGuide(g))));
 $("#closeDialog").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
-document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>openCategory(b.dataset.category));
 const connection=document.querySelector("#connection");
-function updateConnection(){const online=navigator.onLine;connection.textContent=online?"Online":"Offline";connection.className="pill "+(online?"online":"offline")}
+function updateConnection(){const online=navigator.onLine;connection.textContent=online?"Conectado":"Sem internet, tudo certo"}
 addEventListener("online",updateConnection);addEventListener("offline",updateConnection);updateConnection();
-document.querySelector("#locate").addEventListener("click",()=>{
- const out=document.querySelector("#location"),coords=document.querySelector("#coords");
- if(!("geolocation" in navigator)){out.textContent="Este navegador não oferece geolocalização.";return}
- out.textContent="Solicitando permissão de localização…";
- navigator.geolocation.getCurrentPosition(pos=>{
-  const lat=pos.coords.latitude.toFixed(5),lon=pos.coords.longitude.toFixed(5);
-  out.textContent=`Localização obtida · precisão aproximada: ${Math.round(pos.coords.accuracy)} m`;
-  coords.textContent=`Latitude: ${lat} · Longitude: ${lon}`;
-  document.querySelector("#maplink").href=`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`;
- },err=>{out.textContent=err.code===1?"Permissão negada. Autorize a localização nas configurações do navegador.":"Não foi possível obter a posição. Tente em local aberto ou confira o GPS.";},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
-});
 let installPrompt;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.querySelector("#install").hidden=false});
 document.querySelector("#install").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.querySelector("#install").hidden=true};
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 
-// Ferramentas de orientação: leitura do sensor local, sem conexão de rede.
-const compassButton=document.querySelector('#enableCompass');
-const needle=document.querySelector('#needle');
-const bearing=document.querySelector('#bearing');
-let compassListening=false;
-function showHeading(deg){const h=((deg%360)+360)%360;needle.style.transform=`rotate(${h}deg)`;const dirs=['N','NE','L','SE','S','SO','O','NO'];const d=dirs[Math.round(h/45)%8];bearing.innerHTML=`${Math.round(h)}° <small>${d} · rumo magnético/aparente</small>`;document.querySelector('#compass').setAttribute('aria-label',`Direção ${Math.round(h)} graus, ${d}`)}
-function orientationHandler(e){let heading=null;if(typeof e.webkitCompassHeading==='number')heading=e.webkitCompassHeading;else if(typeof e.alpha==='number')heading=360-e.alpha;if(heading!==null)showHeading(heading)}
-compassButton.addEventListener('click',async()=>{try{if(typeof DeviceOrientationEvent==='undefined'){bearing.innerHTML='Indisponível <small>sensor não encontrado</small>';return}if(typeof DeviceOrientationEvent.requestPermission==='function'){const permission=await DeviceOrientationEvent.requestPermission();if(permission!=='granted'){bearing.innerHTML='Permissão negada <small>ative nas configurações do Safari</small>';return}}if(!compassListening){addEventListener('deviceorientation',orientationHandler,true);compassListening=true;compassButton.textContent='Bússola ativada';bearing.innerHTML='Sensor ativo <small>movimente o aparelho</small>'}}catch(err){bearing.innerHTML='Não disponível <small>verifique permissões e HTTPS</small>'}});
 
 
 // Diário de campo local: persiste no armazenamento do aparelho e funciona offline.
@@ -79,8 +58,8 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 // Índice dos módulos estáticos (plantas, cultivo, acampamento, biblioteca), montado a partir da própria página.
 const FIELD_SECTIONS=[['botanica','PLANTAS'],['cultivo','CULTIVO'],['acampamento','ACAMPAMENTO'],['conhecimento','BIBLIOTECA']];
 const fieldIndex=[];
-FIELD_SECTIONS.forEach(([id,tag])=>{const sec=document.getElementById(id);if(!sec)return;sec.querySelectorAll('.field-card').forEach(el=>{const title=(el.querySelector('h3')?.textContent||'').replace(/\s+/g,' ').trim();if(!title)return;const text=el.textContent.replace(/\s+/g,' ').trim();const desc=(el.querySelector('p')?.textContent||text.slice(title.length)).replace(/\s+/g,' ').trim();fieldIndex.push({el,tag,title,desc:desc.length>130?desc.slice(0,127)+'…':desc,hay:norm(title+' '+text)})});const steps=sec.querySelector('.step-list');if(steps){fieldIndex.push({el:steps.closest('.panel')||steps,tag,title:'Cultivo: passo a passo',desc:'Do local e do substrato à colheita com higiene.',hay:norm('cultivo passo a passo horta '+steps.textContent)})}});
-function goToField(item){const el=item.el,tb=(el.closest('[data-t]')?.dataset.t||'').split(' ')[0];if(tb&&tb!==document.body.dataset.tab)document.querySelector(`.tabbar [data-tab="${tb}"]`)?.click();if(el.hidden){document.querySelector('[data-plant-filter="all"]')?.click()}const d=el.querySelector('details');if(d)d.open=true;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.add('search-hit');el.setAttribute('tabindex','-1');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('search-hit'),2500)}
+FIELD_SECTIONS.forEach(([id,tag])=>{const sec=document.getElementById(id);if(!sec)return;sec.querySelectorAll('.field-card').forEach(el=>{const title=(el.querySelector('h3')?.textContent||'').replace(/\s+/g,' ').trim();if(!title)return;const text=el.innerHTML.replace(/<[^>]+>/g,' ').replace(/&\w+;/g,' ').replace(/\s+/g,' ').trim();const desc=(el.querySelector('p,li')?.textContent||text.slice(title.length)).replace(/\s+/g,' ').trim();fieldIndex.push({el,tag,title,desc:desc.length>130?desc.slice(0,127)+'…':desc,hay:norm(title+' '+text)})});const steps=sec.querySelector('.step-list');if(steps){fieldIndex.push({el:steps.closest('.panel')||steps,tag,title:'Cultivo: passo a passo',desc:'Do local e do substrato à colheita com higiene.',hay:norm('cultivo passo a passo horta '+steps.textContent)})}});
+function goToField(item){const el=item.el;window.MS_SHOW?.(el);if(el.hidden){document.querySelector('[data-plant-filter="all"]')?.click()}const d=el.querySelector('details');if(d)d.open=true;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.add('search-hit');el.setAttribute('tabindex','-1');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('search-hit'),2500)}
 // Busca única: aceita palavra solta ou pergunta ("como tratar queimadura?") e ordena por relevância.
 const SEARCH_STOP=new Set('de da do das dos a o as os um uma uns umas em no na nos nas e ou para por com como que qual quais eu meu minha se ser fazer faco posso pode onde quando preciso quero tratar cuidar tem ter estou esta foi'.split(' '));
 const words=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
@@ -90,14 +69,15 @@ function hayOf(o,title,rest){let h=guideHay.get(o);if(!h){h={t:' '+words(title),
 function runGuideSearch(){
   const all=words(guideSearch.value).split(' ').filter(Boolean),useful=all.filter(t=>!SEARCH_STOP.has(t)),terms=(useful.length?useful:all).map(stem);
   searchResults.innerHTML='';
-  if(!terms.length){searchResults.innerHTML='<p class="muted">Digite uma palavra ou uma pergunta. A busca olha todos os guias do aparelho.</p>';return}
+  if(!terms.length){document.body.classList.remove('buscando');return}
+  document.body.classList.add('buscando');
   const score=h=>{let s=0,n=0;terms.forEach(t=>{const inT=h.t.includes(' '+t),c=h.b.split(' '+t).length-1;if(inT||c)n++;s+=(inT?8:0)+Math.min(3,c)});return{s:s+n*3,n,t:terms.some(t=>h.t.includes(' '+t))}};
   const hits=[...guides.map(g=>({...score(hayOf(g,g.title,()=>g.desc+' '+g.tag+' '+g.body.replace(/<[^>]*>/g,' '))),tag:g.tag,title:g.title,desc:g.desc,fn:()=>openGuide(g,true)})),
     ...fieldIndex.map(f=>({...score(hayOf(f,f.title,()=>f.hay)),tag:f.tag,title:f.title,desc:f.desc,fn:()=>goToField(f)}))].filter(x=>x.n);
   // só exige todas as palavras se algum guia assim trata do assunto no título
   const all_=hits.filter(x=>x.n===terms.length),full=all_.some(x=>x.t)?all_:[],list=(full.length?full:hits).sort((a,b)=>b.s-a.s);
   if(!list.length){searchResults.innerHTML='<p class="muted">Nenhum resultado. Tente outra palavra (ex.: ferida, água, fogo).</p>';return}
-  const info=document.createElement('p');info.className='muted search-info';info.textContent=(full.length?'':'Mais próximos: ')+(list.length>12?`mostrando 12 de ${list.length}`:list.length+(list.length===1?' resultado':' resultados'));searchResults.appendChild(info);
+  const info=document.createElement('p');info.className='muted search-info';info.textContent=(full.length?'':'Mais próximos: ')+(list.length>12?`Mostrando 12 de ${list.length}`:list.length+(list.length===1?' resultado':' resultados'));searchResults.appendChild(info);
   list.slice(0,12).forEach(x=>searchResults.appendChild(card(x,x.fn)));
 }
 guideSearch.addEventListener('input',runGuideSearch);

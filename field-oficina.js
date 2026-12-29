@@ -21,9 +21,5 @@ G('armadilhas-caca','cacapesca','Armadilhas e ferramentas de caça','Laço, arma
 G('pesca-preparo','cacapesca','Vara de pesca e preparo de animais e peixes','Vara, anzol, limpeza, cozimento e sinais de descarte.',`<p><b>Vara:</b> vara fina e flexível de bambu ou galho (2–3 m) com linha de fibra torcida ou fio desfiado de cordão. <b>Anzol:</b> espinho forte, osso, alfinete ou lacre de lata dobrado. <b>Isca:</b> minhoca, larva, inseto ou pedaço de peixe.</p><p><b>Limpeza:</b> peixe — escame, abra do ânus às guelras, retire vísceras e guelras, lave. Caça — sangre, esfole e abra da pelve ao esterno sem furar intestino e bexiga; descarte as vísceras longe do acampamento. Cozinhe tudo até não restar parte rosada; peixe até soltar em lascas. Conserve em tiras finas, secas ou defumadas.</p>${W('descarte animal com comportamento estranho, manchas no fígado ou lesões; use luvas ao esfolar coelhos e roedores (tularemia). Nunca coma baiacu/peixe-balão (letal). Peixe sem refrigeração estraga rápido e causa intoxicação.')}`)
 ];
 guides.push(...NEW);
-NEW.forEach(g=>Q('#articles').appendChild(card(g,()=>openGuide(g))));
-
-const tiles=Q('.tiles');
-[['medplants','✚','Remédios de campo','Analgésicos e soro com plantas'],['energia','ϟ','Energia','Bateria e gerador'],['minerais','◆','Minérios e ouro','Bateia e identificação'],['materiais','▣','Materiais','Plástico, vidro, látex, corda'],['ferramentas','⚒','Ferramentas','Pedra, serras, oficina'],['cacapesca','➶','Caça e pesca','Armadilhas, vara e preparo']].forEach(([c,i,t,d])=>{const b=document.createElement('button');b.className='tile';b.dataset.category=c;b.innerHTML=`<span>${i}</span><b>${t}</b><small>${d}</small>`;b.onclick=()=>openCategory(c);tiles.appendChild(b)});
 
 })();
