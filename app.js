@@ -35,7 +35,12 @@ addEventListener("online",updateConnection);addEventListener("offline",updateCon
 let installPrompt;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.querySelector("#install").hidden=false});
 document.querySelector("#install").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.querySelector("#install").hidden=true};
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  // Versão nova: o sw.js assume sozinho; a tela aberta ainda é a antiga até recarregar. Na primeira instalação não há o que avisar.
+  const sw=navigator.serviceWorker;let tinha=!!sw.controller;
+  sw.addEventListener("controllerchange",()=>{if(!tinha){tinha=true;return}if(document.querySelector("#nova"))return;const d=document.createElement("div");d.id="nova";d.setAttribute("role","status");d.innerHTML='<span>Versão nova pronta</span><button type="button">Atualizar</button>';d.querySelector("button").onclick=()=>location.reload();document.querySelector("header").after(d)});
+  sw.register("./sw.js").then(r=>document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
+}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 
 

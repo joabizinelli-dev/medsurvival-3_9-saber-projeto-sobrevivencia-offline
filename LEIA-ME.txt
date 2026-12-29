@@ -1,3 +1,8 @@
+VERSÃO 5.3 (29/12/2026)
+- Início: atalho "Bichos peçonhentos".
+- Aviso "Versão nova pronta" com botão Atualizar quando o app baixa uma versão nova (app.js, evento controllerchange). Ao voltar para o app, ele procura atualização.
+- Cache: medsurvival-v53.
+
 VERSÃO 5.2 (29/12/2026)
 - Backup agora leva as bibliotecas importadas e baixadas (até 100 MB somados; o que passar é avisado pelo nome). Restaurar soma às que já existem. Backups antigos continuam aceitos.
 - Medicina > Bichos peçonhentos (15 fichas com desenho) e Doenças da mata (10 fichas). Também estão em Bibliotecas, com exportação.

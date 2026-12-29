@@ -229,3 +229,6 @@ dialog .close{position:sticky;top:10px;z-index:2;float:right;margin:10px 0 8px 1
 @media print{header,.tabbar,#luz{display:none}}
 /* letra ampliada em tela estreita: botões lado a lado quebram linha */
 html:is([data-letra=grande],[data-letra=maior]) :is(.seg,.seg2){display:flex;flex-wrap:wrap}html:is([data-letra=grande],[data-letra=maior]) :is(.seg,.seg2)>*{flex:1 1 auto;min-width:0}
+/* aviso de versão nova */
+#nova{position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:29;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,calc((100vw - 688px)/2));background:var(--sup);border-bottom:1px solid var(--linha)}
+#nova button{min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:var(--acao);color:var(--na-acao);font-weight:700}
