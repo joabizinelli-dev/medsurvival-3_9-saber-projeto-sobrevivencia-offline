@@ -24,6 +24,7 @@ const [lm,lmN]=lic('medicina'),[la,laN]=lic('abrigo'),[lp,lpN]=lic('plantas'),[l
 const MENU={
 medicina:[
  ['Emergência',[guiasDe('socorros','Primeiros socorros',cat('firstaid')),['licoes','Lições com figuras',lmN,lm],guiasDe('talas','Imobilização',cat('splints')),guiasDe('parto','Parto e recém-nascido',cat('birth'))]],
+ ['Bichos e doenças',[['bichos','Bichos peçonhentos',qt(MS_BIB.itens('bichos'),'ficha','fichas'),()=>MS_BIB.abrir('bichos')],['doencas','Doenças da mata',qt(MS_BIB.itens('doencas'),'ficha','fichas'),()=>MS_BIB.abrir('doencas')]]],
  ['Sem hospital por perto',[guiasDe('remedios','Remédios de campo',cat('medplants')),guiasDe('improviso','Cirurgia de mato',por(g=>g.id.startsWith('cir')&&g.cat==='extras'))]]],
 campo:[
  ['Sobreviver',[guiasDe('sobreviver','Água, fogo e abrigo',cat('survival').filter(g=>g.id!=='dicionario'),Q('.notice')),['acampar','Acampamento','',Q('#acampamento')],['nos','Nós e amarras',qt(MS_BIB.itens('nos'),'nó','nós'),()=>MS_BIB.abrir('nos')],guiasDe('caca','Caça, pesca e preparo',cat('cacapesca')),['licoes','Lições com figuras',laN,la],['enciclopedia','Enciclopédia',qt(MS_SABER.n,'capítulo','capítulos'),()=>MS_SABER.open()]]],
@@ -63,15 +64,16 @@ window.MS_GO=go;window.MS_BACK=voltar;
 window.MS_SHOW=e=>{const h=e.closest('[data-tema]')?.dataset.tema;if(h)go(...h.split('/'))};
 
 /* ---------- Modo de luz ---------- */
-const LUZ=[['noite','Noite','Escuro, para o dia a dia'],['sol','Sol forte','Claro, letra escura'],['vermelha','Luz vermelha','Não ofusca: preserva a visão noturna']],COR={noite:'#1f2417',sol:'#bdb48c',vermelha:'#000000'},root=document.documentElement;
-const px=el(`<div id="luz" hidden role="group" aria-label="Modo de luz">${LUZ.map(([k,n,d])=>`<button type="button" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`),bt=Q('#luzBt');Q('header').after(px);
+const LUZ=[['noite','Noite','Escuro, para o dia a dia'],['sol','Sol forte','Claro, letra escura'],['vermelha','Luz vermelha','Não ofusca: preserva a visão noturna']],LETRA=[['normal','Normal',16],['grande','Grande',19],['maior','Maior',22]],COR={noite:'#1f2417',sol:'#bdb48c',vermelha:'#000000'},root=document.documentElement;
+const px=el(`<div id="luz" hidden role="group" aria-label="Luz e tamanho da letra">${LUZ.map(([k,n,d])=>`<button type="button" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}<div class="letra"><span>Tamanho da letra</span>${LETRA.map(([k,n,z])=>`<button type="button" data-l="${k}" style="font-size:${z}px">${n}</button>`).join('')}</div></div>`),bt=Q('#luzBt');Q('header').after(px);
 const fechar=()=>{px.hidden=true;bt.setAttribute('aria-expanded','false')};
-const luz=v=>{if(!COR[v])v='noite';root.dataset.luz=v;Q('meta[name=theme-color]').content=COR[v];px.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));MS_MAPAS.draw();drawOfflineMap()};
+const luz=v=>{if(!COR[v])v='noite';root.dataset.luz=v;Q('meta[name=theme-color]').content=COR[v];px.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));MS_MAPAS.draw();drawOfflineMap()};
 bt.onclick=()=>{px.hidden=!px.hidden;bt.setAttribute('aria-expanded',String(!px.hidden))};
-px.onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(!v)return;try{localStorage.setItem('ms-luz',JSON.stringify(v))}catch{}luz(v);fechar()};
+const letra=v=>{if(!LETRA.some(l=>l[0]===v))v='normal';root.dataset.letra=v;px.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===v)))};
+px.onclick=e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(l){try{localStorage.setItem('ms-letra',JSON.stringify(l))}catch{}letra(l);return}const v=e.target.closest('[data-v]')?.dataset.v;if(!v)return;try{localStorage.setItem('ms-luz',JSON.stringify(v))}catch{}luz(v);fechar()};
 document.addEventListener('click',e=>{if(!px.hidden&&!e.target.closest('#luz,#luzBt'))fechar()});
 addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
-luz(root.dataset.luz);
+luz(root.dataset.luz);letra(root.dataset.letra);
 
 const abre=location.hash==='#sos';mostrar();if(abre)MS_SOS();
 })();

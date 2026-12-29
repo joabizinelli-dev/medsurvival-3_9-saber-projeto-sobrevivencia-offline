@@ -19,11 +19,11 @@
 <title>MEDSURVIVAL — Manual de campo offline</title>
 </head>
 <body>
-<script>try{document.documentElement.dataset.luz=JSON.parse(localStorage.getItem("ms-luz"))||"noite"}catch(e){document.documentElement.dataset.luz="noite"}</script>
+<script>try{document.documentElement.dataset.luz=JSON.parse(localStorage.getItem("ms-luz"))||"noite"}catch(e){document.documentElement.dataset.luz="noite"}try{document.documentElement.dataset.letra=JSON.parse(localStorage.getItem("ms-letra"))||"normal"}catch(e){}</script>
 <header>
   <button id="voltar" class="hbt" type="button" aria-label="Voltar" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <h1 id="titulo">Medsurvival</h1>
-  <button id="luzBt" class="hbt" type="button" aria-label="Modo de luz" aria-expanded="false" aria-controls="luz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+  <button id="luzBt" class="hbt" type="button" aria-label="Luz e tamanho da letra" aria-expanded="false" aria-controls="luz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
 </header>
 <main>
   <section class="section quick-search" data-tema="inicio">
@@ -165,7 +165,7 @@
       <p>Crie uma cópia dos registros guardados neste aparelho ou restaure um backup MEDSURVIVAL. A operação funciona sem internet.</p>
       <div class="log-actions"><button id="exportBackup" class="tool-button" type="button">Exportar backup</button><button id="chooseBackup" class="tool-button secondary-tool" type="button">Restaurar backup</button></div>
       <input id="backupFile" type="file" accept=".json,application/json" hidden>
-      <p id="backupStatus" class="muted" aria-live="polite">Inclui ficha médica, estoque, diário, checklist, pontos salvos, trilha e preferências. O arquivo não tem senha: guarde em lugar seguro. Novos backups incluem verificação SHA-256; backups antigos continuam aceitos após validação estrutural. Mapas GeoJSON da biblioteca devem ser exportados em Navegar, Mapas GeoJSON.</p>
+      <p id="backupStatus" class="muted" aria-live="polite">Inclui ficha médica, estoque, diário, checklist, pontos salvos, trilha, preferências e as bibliotecas que você importou ou baixou. O arquivo não tem senha: guarde em lugar seguro. Novos backups incluem verificação SHA-256; backups antigos continuam aceitos após validação estrutural. Mapas GeoJSON da biblioteca devem ser exportados em Navegar, Mapas GeoJSON.</p>
     </div>
   </section>
 

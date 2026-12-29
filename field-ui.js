@@ -187,12 +187,13 @@ $('#exportBackup')?.addEventListener('click',async()=>{
   const button=$('#exportBackup');
   if(button)button.disabled=true;
   try{
-    const data={format:'MEDSURVIVAL-BACKUP',schema:1,appVersion:'5.1.0',createdAt:new Date().toISOString(),records:{}};
+    const data={format:'MEDSURVIVAL-BACKUP',schema:1,appVersion:'5.2.0',createdAt:new Date().toISOString(),records:{}};
     BACKUP_KEYS.forEach(k=>{const raw=localStorage.getItem(k);try{data.records[k]=raw===null?({'medsurvival-field-log-v1':[],'medsurvival-checklist-v1':{},'ms-wpts':[],'ms-track':[],'ms-tgt':null,'ms-decl':0,'ms-fmt':'dd','ms-ficha':{},'ms-estoque':{}}[k]):JSON.parse(raw)}catch(e){throw new Error('Um registro local está corrompido ('+k+').')}});
+    const {L:bibs,fora}=await MS_BIB.paraBackup();data.bibliotecas=bibs;
     data.integrity={algorithm:'SHA-256',digest:await backupDigest(data)};
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='MEDSURVIVAL-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-    backupStatus.textContent='Backup criado e verificado com SHA-256. Guarde uma cópia fora deste aparelho.';
+    backupStatus.textContent='Backup criado e verificado com SHA-256'+(bibs.length?`, com ${bibs.length} ${bibs.length===1?'biblioteca sua':'bibliotecas suas'}`:'')+'. Guarde uma cópia fora deste aparelho.'+(fora.length?' Ficou de fora por tamanho, exporte à parte: '+fora.join(', ')+'.':'');
   }catch(e){backupStatus.textContent='Não foi possível criar o backup: '+e.message}
   finally{if(button)button.disabled=false}
 });
@@ -200,7 +201,7 @@ $('#chooseBackup')?.addEventListener('click',()=>backupFile?.click());
 backupFile?.addEventListener('change',async()=>{
   const file=backupFile.files?.[0];if(!file)return;
   try{
-    if(file.size>5*1024*1024)throw new Error('O arquivo ultrapassa o limite de 5 MB.');
+    if(file.size>160e6)throw new Error('O arquivo ultrapassa o limite de 160 MB.');
     const data=JSON.parse(await file.text());
     if(!data||data.format!=='MEDSURVIVAL-BACKUP'||data.schema!==1||!data.records||typeof data.records!=='object'||Array.isArray(data.records))throw new Error('Arquivo não reconhecido como backup MEDSURVIVAL válido.');
     if(data.integrity!==undefined){
@@ -224,11 +225,13 @@ backupFile?.addEventListener('change',async()=>{
       return false;
     };
     if(entries.some(([k,v])=>!valid(k,v)))throw new Error('Os dados do backup estão incompletos ou fora dos limites permitidos.');
+    const bibs=data.bibliotecas===undefined?[]:MS_BIB.doBackup(data.bibliotecas);
     const oldBackup=!data.integrity;
     const prompt=oldBackup
       ?'Este é um backup antigo sem verificação SHA-256. Os dados passarão pela validação estrutural, mas a integridade do arquivo não pode ser confirmada. Restaurar? Os registros correspondentes serão substituídos.'
       :'Integridade SHA-256 confirmada. Restaurar este backup? Os registros correspondentes neste aparelho serão substituídos. Exporte os dados atuais antes se quiser mantê-los.';
-    if(!confirm(prompt))return;
+    if(!confirm(prompt+(bibs.length?` Suas bibliotecas do backup (${bibs.length}) serão somadas às que já estão aqui.`:''))){backupFile.value='';return}
+    await MS_BIB.guardarTodas(bibs);
     entries.forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));
     backupStatus.textContent='Backup restaurado. Recarregando o aplicativo…';setTimeout(()=>location.reload(),1200);
     backupFile.value='';

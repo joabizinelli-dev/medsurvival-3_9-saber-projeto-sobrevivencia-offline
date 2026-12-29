@@ -1,7 +1,14 @@
+VERSÃO 5.2 (29/12/2026)
+- Backup agora leva as bibliotecas importadas e baixadas (até 100 MB somados; o que passar é avisado pelo nome). Restaurar soma às que já existem. Backups antigos continuam aceitos.
+- Medicina > Bichos peçonhentos (15 fichas com desenho) e Doenças da mata (10 fichas). Também estão em Bibliotecas, com exportação.
+- 5 lições novas com figura: engasgo em bebê, RCP em bebê, curativo de queimadura, maca improvisada, perna quebrada.
+- Tamanho da letra (Normal, Grande, Maior) no botão de luz. Fica salvo em "ms-letra". styles.css usa rem no texto; cabeçalho, abas e mapa seguem em px.
+- Cache: medsurvival-v52. Conteúdo médico NÃO revisado por profissional de saúde; desenhos de cobra são simplificados.
+
 VERSÃO 5.1 — BIBLIOTECAS (29/12/2026)
 - Mais > Bibliotecas: 18 bibliotecas offline. 9 novas para usar na mata (nós, abrigos, fogo, água, comida, cordas e ferramentas, orientação, sinais, rios), com 47 desenhos rotulados em português.
 - Exportar: página .html (ler ou imprimir), arquivo .json (abrir em outro Medsurvival) ou tudo de uma vez.
-- Importar: .json do app, PDF, texto (.txt/.md, "# Título" separa os itens) e imagem, até 40 MB cada. Ficam no IndexedDB "ms-biblioteca" e NÃO entram no backup: exporte cada uma.
+- Importar: .json do app, PDF, texto (.txt/.md, "# Título" separa os itens) e imagem, até 40 MB cada. Ficam no IndexedDB "ms-biblioteca" (desde a 5.2 entram no backup).
 - Para baixar (inglês): bibliotecas/manual-exercito-eua.json e bibliotecas/livro-nos-verrill.json.
 - Fontes: FM 21-76 / FM 3-05.70 e Verrill (1917), domínio público. Ficaram de fora armas, armadilhas, medicina e plantas do manual militar.
 - Todo HTML importado passa por limpar() em field-biblioteca.js. Cache: medsurvival-v51.

@@ -26,7 +26,7 @@ const tam=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1).replac
 
 /* ---------- Bibliotecas do app ---------- */
 const FIG=window.MS_BIB_FIG,fig=(h,t)=>h.replace(/\{([a-zA-Z0-9]+)\}/g,(m,k)=>FIG[k]?`<figure class="figb"><img src="data:image/webp;base64,${FIG[k][2]}" width="${FIG[k][0]}" height="${FIG[k][1]}" alt="${esc('Desenho: '+t)}"></figure>`:m);
-const LIBS=window.MS_BIB_DADOS.map(l=>({...l,g:'mata',itens:l.itens.map(([k,t,d,h])=>({k,t,d,h:fig(h,t)}))}));
+const LIBS=window.MS_BIB_DADOS.map(l=>({...l,g:l.g||'mata',itens:l.itens.map(([k,t,d,h])=>({k,t,d,h:fig(h,t)}))}));
 Object.assign(CATS,Object.fromEntries(LIBS.map(l=>['bib-'+l.id,l.nome])));
 LIBS.forEach(l=>l.itens.forEach(x=>guides.push({id:`bib-${l.id}-${x.k}`,cat:'bib-'+l.id,title:x.t,desc:x.d,tag:l.nome,body:`<h2>${x.t}</h2>${x.h}`})));
 const PRO='Textos do Medsurvival. Conteúdo de apoio: ainda precisa de revisão por profissional de saúde e não substitui atendimento.';
@@ -109,5 +109,12 @@ if(b.id==='bApaga'){if(!confirm(`Apagar "${L.nome}" deste aparelho?`))return;try
 b.disabled=true;m.textContent='Preparando…';try{m.textContent=await entregar(b.id==='bCopia'?arq(nomeArq(L.nome)+({'application/pdf':'.pdf','image/png':'.png','image/webp':'.webp'}[L.tipo]||'.jpg'),L.tipo,L.arq):b.id==='bApp'?arqApp(await pronta(L)):arqPagina([await pronta(L)]))}catch{m.textContent='Não foi possível exportar.'}b.disabled=false};
 
 addEventListener('DOMContentLoaded',()=>{tela();carregar().then(tela)});
-window.MS_BIB={sec,abrir,n:LIBS.length,itens:id=>LIBS.find(l=>l.id===id).itens.length,limpar};
+/* ---------- Backup: o que é do usuário vai junto, até 100 MB somados ---------- */
+const TIPOS=['application/pdf','image/png','image/jpeg','image/webp'],b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>no(Error('Um arquivo das Bibliotecas não pôde ser lido.'));r.readAsDataURL(b)});
+const paraBackup=async()=>{await carregar();const L=[],fora=[];let t=0;for(const l of MINHAS){const {arq:a,...x}=l,n=a?a.size:JSON.stringify(x).length;if(t+n>1e8){fora.push(l.nome);continue}t+=n;L.push(a?{...x,arq:await b64(a)}:x)}return{L,fora}};
+function doBackup(L){if(!Array.isArray(L)||L.length>500)throw Error('As bibliotecas do backup são inválidas.');return L.map(x=>{if(!x||!/^m[a-z0-9]{6,20}$/.test(x.id))throw Error('Uma biblioteca do backup é inválida.');const b={id:x.id,em:Number.isFinite(x.em)?x.em:Date.now()};if(BAIXAR.some(d=>d[0]===x.de))b.de=x.de;
+if(x.tipo!==undefined){if(!TIPOS.includes(x.tipo)||typeof x.arq!=='string')throw Error('Uma biblioteca do backup é inválida.');const s=atob(x.arq),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return{...b,nome:curto(x.nome,80)||'Arquivo',tipo:x.tipo,arq:new Blob([u],{type:x.tipo})}}
+const v=validar({formato:FMT,v:1,...x});v.itens.forEach(i=>i.h=limpar(i.h));return{...b,...v}})}
+const guardarTodas=async L=>{if(L.length)await tx('readwrite',s=>{L.forEach(l=>s.put(l))})};
+window.MS_BIB={paraBackup,doBackup,guardarTodas,sec,abrir,n:LIBS.length,itens:id=>LIBS.find(l=>l.id===id).itens.length,limpar};
 })();
