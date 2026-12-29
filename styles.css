@@ -122,6 +122,8 @@ summary b{display:block}summary small{display:block;color:var(--sec);font-size:1
 #ferr .articles,#ferr input+*{margin-top:12px}
 .atlas-cover,.atlas-intro,.atlas-method{margin-bottom:16px}
 /* figuras: papel claro para leitura no dia, contorno no modo vermelho */
+.figb{margin:12px 0 16px;padding:12px;border-radius:4px;background:var(--fig)}.figb img{display:block;max-width:100%;max-height:340px;width:auto;height:auto;margin:auto;mix-blend-mode:multiply}.figb.solta img{max-height:none;mix-blend-mode:normal}#articleContent img:not(.figb img){max-width:100%;height:auto;padding:8px;background:var(--fig)}#articleContent table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}#articleContent :is(td,th){padding:6px 8px;border:1px solid var(--linha);text-align:left;vertical-align:top;font-size:14px}:root[data-luz=vermelha] .figb:not(.solta) img{filter:invert(1);mix-blend-mode:screen}:root[data-luz=vermelha] :is(.figb.solta img,#articleContent img:not(.figb img)){filter:brightness(.55)}
+.oculto{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label:has(+.oculto:focus-visible){outline:3px solid var(--acao);outline-offset:3px}
 .figw{margin:12px 0 16px}.figw figcaption{margin-top:8px;color:var(--sec);font-size:14px}
 .fig{display:block;width:100%;height:auto;border-radius:4px}
 .bgp{fill:var(--fig)}.fig .sk{fill:#cfa27c;stroke:#6b4428;stroke-width:1.5}.fig .cl{fill:#7d8b5c;stroke:#434d2c;stroke-width:1.5}.fig .wd{fill:#a8200f}.fig .pad{fill:#fff;stroke:#555;stroke-width:1.5}.fig .bnd{fill:#f1ebd0;stroke:#77734f;stroke-width:1.5}.fig .tq{fill:#2f3a1c;stroke:#1a1d10;stroke-width:1.5}

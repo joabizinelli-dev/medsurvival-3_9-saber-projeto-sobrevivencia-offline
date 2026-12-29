@@ -1,3 +1,12 @@
+VERSÃO 5.1 — BIBLIOTECAS (29/12/2026)
+- Mais > Bibliotecas: 18 bibliotecas offline. 9 novas para usar na mata (nós, abrigos, fogo, água, comida, cordas e ferramentas, orientação, sinais, rios), com 47 desenhos rotulados em português.
+- Exportar: página .html (ler ou imprimir), arquivo .json (abrir em outro Medsurvival) ou tudo de uma vez.
+- Importar: .json do app, PDF, texto (.txt/.md, "# Título" separa os itens) e imagem, até 40 MB cada. Ficam no IndexedDB "ms-biblioteca" e NÃO entram no backup: exporte cada uma.
+- Para baixar (inglês): bibliotecas/manual-exercito-eua.json e bibliotecas/livro-nos-verrill.json.
+- Fontes: FM 21-76 / FM 3-05.70 e Verrill (1917), domínio público. Ficaram de fora armas, armadilhas, medicina e plantas do manual militar.
+- Todo HTML importado passa por limpar() em field-biblioteca.js. Cache: medsurvival-v51.
+- NÃO revisado por profissional de saúde. Nós não certificados para escalada ou resgate.
+
 VERSÃO 5.0 — VISUAL DE CAMPO (29/12/2026)
 - Front end refeito: styles.css escrito do zero (um arquivo só, sem camadas antigas) e fontes próprias em fonts/ (B612 e Big Shoulders Stencil, licença OFL), guardadas para uso offline.
 - Organização: 5 abas (Início, Medicina, Campo, Navegar, Mais). Cada aba é uma lista de temas e cada tema abre em sua própria tela. Plantas e Abrigo viraram Campo; Mapas entrou em Navegar. Links antigos (#plantas, #abrigo, #mapas) continuam valendo.

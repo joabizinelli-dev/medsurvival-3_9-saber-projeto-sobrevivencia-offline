@@ -187,7 +187,7 @@ $('#exportBackup')?.addEventListener('click',async()=>{
   const button=$('#exportBackup');
   if(button)button.disabled=true;
   try{
-    const data={format:'MEDSURVIVAL-BACKUP',schema:1,appVersion:'5.0.0',createdAt:new Date().toISOString(),records:{}};
+    const data={format:'MEDSURVIVAL-BACKUP',schema:1,appVersion:'5.1.0',createdAt:new Date().toISOString(),records:{}};
     BACKUP_KEYS.forEach(k=>{const raw=localStorage.getItem(k);try{data.records[k]=raw===null?({'medsurvival-field-log-v1':[],'medsurvival-checklist-v1':{},'ms-wpts':[],'ms-track':[],'ms-tgt':null,'ms-decl':0,'ms-fmt':'dd','ms-ficha':{},'ms-estoque':{}}[k]):JSON.parse(raw)}catch(e){throw new Error('Um registro local está corrompido ('+k+').')}});
     data.integrity={algorithm:'SHA-256',digest:await backupDigest(data)};
     const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');

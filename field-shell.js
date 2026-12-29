@@ -26,7 +26,7 @@ medicina:[
  ['Emergência',[guiasDe('socorros','Primeiros socorros',cat('firstaid')),['licoes','Lições com figuras',lmN,lm],guiasDe('talas','Imobilização',cat('splints')),guiasDe('parto','Parto e recém-nascido',cat('birth'))]],
  ['Sem hospital por perto',[guiasDe('remedios','Remédios de campo',cat('medplants')),guiasDe('improviso','Cirurgia de mato',por(g=>g.id.startsWith('cir')&&g.cat==='extras'))]]],
 campo:[
- ['Sobreviver',[guiasDe('sobreviver','Água, fogo e abrigo',cat('survival').filter(g=>g.id!=='dicionario'),Q('.notice')),['acampar','Acampamento','',Q('#acampamento')],guiasDe('caca','Caça, pesca e preparo',cat('cacapesca')),['licoes','Lições com figuras',laN,la],['enciclopedia','Enciclopédia',qt(MS_SABER.n,'capítulo','capítulos'),()=>MS_SABER.open()]]],
+ ['Sobreviver',[guiasDe('sobreviver','Água, fogo e abrigo',cat('survival').filter(g=>g.id!=='dicionario'),Q('.notice')),['acampar','Acampamento','',Q('#acampamento')],['nos','Nós e amarras',qt(MS_BIB.itens('nos'),'nó','nós'),()=>MS_BIB.abrir('nos')],guiasDe('caca','Caça, pesca e preparo',cat('cacapesca')),['licoes','Lições com figuras',laN,la],['enciclopedia','Enciclopédia',qt(MS_SABER.n,'capítulo','capítulos'),()=>MS_SABER.open()]]],
  ['Plantas',[['fichas','Reconhecer plantas',qt(QA('#plantCards>*').length,'ficha','fichas'),Q('#botanica')],['biomas','Plantas por bioma','6 biomas',Q('#biomas')],['uteis','Plantas úteis','',()=>MS_EXTRAS('p')],['botanica','Lições com figuras',lpN,lp],['cultivo','Cultivo','',Q('#cultivo')]]],
  ['Oficina',[guiasDe('ferramentas','Ferramentas e serras',cat('ferramentas')),guiasDe('materiais','Materiais',cat('materiais')),guiasDe('energia','Energia',cat('energia')),guiasDe('minerais','Minérios e ouro',cat('minerais')),guiasDe('fabricar','Fabricar',por(g=>g.id.startsWith('cria')&&g.cat==='extras'))]],
  ['Reconstruir',[['etapas','Autossuficiência','7 etapas',Q('#conhecimento')],['atlas','Atlas de reconstrução','8 sistemas',Q('#atlas-civilizacao')]]]],
@@ -35,6 +35,7 @@ navegar:[
  ['Sem instrumento',[['sol','Sol e lua','',Q('#sol')],['estrelas','Cruzeiro do Sul','1 lição',ln]]],
  ['Avançado',[['geojson','Mapas GeoJSON','',Q('#mapLibrary')]]]],
 mais:[
+ ['Consultar',[['bibliotecas','Bibliotecas',MS_BIB.n+' prontas',MS_BIB.sec]]],
  ['Preparar',[['estoque','Estoque','',Q('#estoque')],['checklist','Lista antes de sair','',Q('#prepChecklist').closest('.section')],['ficha','Ficha médica','',()=>MS_SOS('ficha')],['pronto','Pronto sem internet?','',checar]]],
  ['Registrar',[['diario','Diário','',Q('#logEntry').closest('.section')],['backup','Backup','',Q('#dataBackup')]]],
  ['Comunicar',[['morse','Código Morse','',Q('#morse')],['tradutor','Tradutor','inglês e espanhol',()=>MS_EXTRAS('d')],['alertas','Alertas do tempo','precisa de internet',()=>MS_EXTRAS('a')]]],
