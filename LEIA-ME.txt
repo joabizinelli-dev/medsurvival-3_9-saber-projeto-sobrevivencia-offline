@@ -1,3 +1,8 @@
+VERSÃO 5.4 (29/12/2026)
+- Bibliotecas para baixar agora em português: bibliotecas/manual-exercito-eua-pt.json (69 itens) e bibliotecas/livro-nos-verrill-pt.json (8 itens). Texto encurtado, medidas métricas, "Nota do Medsurvival" onde o original é perigoso ou ultrapassado. Tradução NÃO revisada; letras dentro das figuras seguem em inglês.
+- Os originais em inglês saíram da pasta; estão no histórico do git (até a versão 5.3). Quem já baixou em inglês continua com a cópia no aparelho.
+- Cache: medsurvival-v54.
+
 VERSÃO 5.3 (29/12/2026)
 - Início: atalho "Bichos peçonhentos".
 - Aviso "Versão nova pronta" com botão Atualizar quando o app baixa uma versão nova (app.js, evento controllerchange). Ao voltar para o app, ele procura atualização.
@@ -14,7 +19,7 @@ VERSÃO 5.1 — BIBLIOTECAS (29/12/2026)
 - Mais > Bibliotecas: 18 bibliotecas offline. 9 novas para usar na mata (nós, abrigos, fogo, água, comida, cordas e ferramentas, orientação, sinais, rios), com 47 desenhos rotulados em português.
 - Exportar: página .html (ler ou imprimir), arquivo .json (abrir em outro Medsurvival) ou tudo de uma vez.
 - Importar: .json do app, PDF, texto (.txt/.md, "# Título" separa os itens) e imagem, até 40 MB cada. Ficam no IndexedDB "ms-biblioteca" (desde a 5.2 entram no backup).
-- Para baixar (inglês): bibliotecas/manual-exercito-eua.json e bibliotecas/livro-nos-verrill.json.
+- Para baixar: na 5.1 eram em inglês; desde a 5.4, em português (veja acima).
 - Fontes: FM 21-76 / FM 3-05.70 e Verrill (1917), domínio público. Ficaram de fora armas, armadilhas, medicina e plantas do manual militar.
 - Todo HTML importado passa por limpar() em field-biblioteca.js. Cache: medsurvival-v51.
 - NÃO revisado por profissional de saúde. Nós não certificados para escalada ou resgate.

@@ -48,7 +48,7 @@ const tx=async(modo,f)=>{const d=await DB();try{return await new Promise((ok,no)
 let MINHAS=[];const carregar=async()=>{try{MINHAS=(await tx('readonly',s=>s.getAll())).sort((a,b)=>b.em-a.em)}catch{MINHAS=[]}};
 const guardar=async l=>{await tx('readwrite',s=>s.put(l));navigator.storage?.persist?.().catch?.(()=>{});await carregar();tela()};
 const novoId=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const BAIXAR=[['manual-exercito-eua','Manual de sobrevivência do Exército dos EUA','em inglês, 0,8 MB'],['livro-nos-verrill','Livro de nós, 148 figuras','em inglês, 2,1 MB']];
+const BAIXAR=[['manual-exercito-eua-pt','Manual de sobrevivência do Exército dos EUA','em português, 0,8 MB'],['livro-nos-verrill-pt','Livro de nós, 148 figuras','em português, 2,1 MB']];
 
 /* ---------- Exportar ---------- */
 async function svgImg(s){const c=s.cloneNode(true),a=[s,...s.querySelectorAll('*')],b=[c,...c.querySelectorAll('*')];

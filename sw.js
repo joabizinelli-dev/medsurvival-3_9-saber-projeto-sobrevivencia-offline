@@ -1,4 +1,4 @@
-const CACHE="medsurvival-v53";
+const CACHE="medsurvival-v54";
 const CORE=["./","./index.html","./styles.css","./app.js","./field-library.js","./field-ui.js","./field-atlas.js","./field-oficina.js","./field-campo.js","./field-mapas.js","./field-extra.js","./field-saber.js","./dados-mapa-base.js","./biblioteca-figuras.js","./biblioteca-dados.js","./field-biblioteca.js","./field-sos.js","./field-shell.js","./fonts/b612-400.woff2","./fonts/b612-700.woff2","./fonts/stencil-800.woff2","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/apple-touch-icon.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:"reload"})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
