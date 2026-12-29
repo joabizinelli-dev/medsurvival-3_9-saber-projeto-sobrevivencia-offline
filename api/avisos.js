@@ -1,0 +1,2 @@
+/* Proxy do Vercel: busca os avisos ativos do INMET/Defesa Civil no servidor (evita bloqueio CORS). */
+module.exports=async(req,res)=>{try{const r=await fetch('https://apiprevmet3.inmet.gov.br/avisos/ativos'),t=await r.text();res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');res.status(r.ok?200:502).send(r.ok?t:'{}')}catch(e){res.status(502).send('{}')}};

@@ -1,0 +1,8 @@
+{
+  "appId": "org.medsurvival.fieldmanual",
+  "appName": "MEDSURVIVAL",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

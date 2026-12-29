@@ -1,0 +1,8 @@
+node_modules/
+www/
+android/
+ios/
+.vercel/
+.env*
+*.zip
+.DS_Store

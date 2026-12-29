@@ -1,0 +1,288 @@
+VERSÃO 4.0 — REPAGINADA (29/12/2026)
+NOVO
+- Botão SOS em todas as telas (field-sos.js): 14 emergências em passos curtos, ligações 192/193/190/199, ritmo de RCP (110/min, 30:2), hora do torniquete, sinal SOS por luz e som, posição por SMS e ficha médica.
+- Mapa do Brasil embutido (dados-mapa-base.js): estados, rios e 5.571 sedes municipais com busca, sem baixar nada.
+- Sol e lua, Estoque (água, comida, validade), teste "Pronto sem internet?", exportar trilha em GPX.
+- 6 guias: RCP e engasgo em criança/bebê, AVC, infarto, mordida e raiva, choque elétrico e raio, hipoglicemia.
+CORRIGIDO
+- Backup inacessível, texto invisível no tema claro, bússola com o celular deitado, Morse e dicionário repetidos, "undefined" no dicionário, trilha que não apagava, diário que perdia notas acima de 100, alertas antigos tratados como atuais.
+- Conteúdo de risco: removidos o "teste de planta" comestível, a indução de vômito e folhas em feridas; corrigidas a orientação pela lua, a ordem do filtro, a RCP em bebê e o engasgo.
+MUDOU
+- Assistente de campo entrou na busca. "Saber" e "Extras" viraram cartões no Início. O visual é sempre escuro.
+- Dados antigos do aparelho são mantidos. O backup agora inclui ficha médica e estoque. Cache: medsurvival-v40.
+- Capacitor usa a pasta www, gerada por "npm run web:build".
+CRÉDITOS DO MAPA: Natural Earth (domínio público) e kelvins/municipios-brasileiros (MIT).
+LIMITES: mapa embutido é simplificado e não tem ruas. NÃO testado em iPhone/Android físico, no Vercel nem com servidores reais. O conteúdo médico precisa de revisão profissional.
+
+VERSÃO 3.9 — SABER AMPLIADO (25/11/2026)
+- field-saber.js ganhou 6 capítulos: Urgências (queimadura, cobra, engasgo, afogamento, choque alérgico), Animais perigosos, Desastres (enchente, raio, incêndio, terremoto), Caça e pesca, Orientação noturna e Crise urbana (kit 72 h). Agora são 15 capítulos.
+- Cache: medsurvival-v39-saber.
+- AINDA NÃO FEITO: nova versão dos mapas, ilustrações novas, ferramentas/energia/couro/minérios em mais detalhe, mais plantas por bioma. Verificação: sintaxe dos JS. NÃO testado em aparelho nem no Vercel. Conteúdo de apoio; revise com profissional de saúde/sobrevivência antes de lançar.
+
+VERSÃO 3.8 — SABER (25/11/2026)
+- Novo arquivo field-saber.js: botão "📚 Saber" com enciclopédia de sobrevivência offline em 9 capítulos (Prioridades, Água, Fogo, Abrigo, Alimento, Navegação, Sinalização, Medicina de campo, Fabricar), com busca e passo a passo, incluindo procedimentos complexos (filtro de camadas, destilador solar, arco e broca, defumar carne, parto de emergência, sabão e carvão).
+- Correções: package.json estava em 3.6.0 e o script web:check não conferia field-extra.js nem field-mapas.js; agora confere todos. Service Worker passa a guardar field-saber.js (cache medsurvival-v38-saber).
+- LIMITES: o conteúdo é de apoio e não substitui curso, médico ou socorro. NÃO foram refeitos nesta versão os mapas (mesmo motor da 3.7), ilustrações novas nem a expansão para todos os biomas/ferramentas. Verificação feita: sintaxe de todos os JS. NÃO testado em aparelho nem no Vercel.
+
+VERSÃO 3.6 — MAPAS (11/11/2026)
+- Mapas agora é uma aba da barra principal (Início, Medicina, Plantas, Abrigo, Navegar, Mapas, Mais). A barra antiga (Manual/Biomas/Mapas/Ferramentas) ficava escondida atrás da barra principal e foi ocultada. A aba Mapas contém só mapas.
+- Fundo do mapa: Ruas e Satélite (exigem internet) ou Offline (desenho vetorial local, sem internet).
+- Camadas que podem ser ligadas/desligadas: Estradas (coloridas por tipo, com nome e número de rodovia, ex.: BR-116; trilhas de veículo e caminhos tracejados), Rios (rios, canais e riachos, com nome), Municípios (limites e nomes) e Nomes (lugares).
+- Botão ⤓ (Mapas para baixar): escolha o estado; baixe os limites de todos os municípios (IBGE, arquivo leve) e/ou um município inteiro com estradas, rios e nomes (OpenStreetMap via Overpass). "Baixar a área que estou vendo" baixa só a região da tela (até cerca de 2 graus quadrados). Os mapas ficam no aparelho (IndexedDB), funcionam sem internet e podem ser vistos, atualizados e apagados na mesma tela.
+- Ao tocar no mapa: coordenadas, distância até você (se usou ➤) e o município (quando os limites estão baixados).
+- O mapa abre na última posição vista. O GPS só é lido ao tocar em ➤.
+- Novo arquivo field-mapas.js (substitui o motor de mapas de field-campo.js). Cache: medsurvival-v36-mapas. Backup geral continua sem incluir os mapas baixados.
+LIMITES: não é o Organic Maps. Não há rotas curva a curva, busca de endereço nem curvas de nível; a baixa é por município ou por área, não por estado inteiro. Estradas e rios dependem da cobertura do OpenStreetMap. Municípios muito grandes baixam só vias principais, trilhas e rios maiores, e podem exceder o limite (150 partes): baixe a área visível em partes. O servidor público Overpass pode estar lento ou recusar pedidos em horários de pico; o app tenta de novo, mas o download pode falhar. Ruas e Satélite não são salvos para uso offline.
+TESTES: sintaxe de todos os arquivos JS; 29 testes automáticos das funções de mapa; teste em Chromium (390 px) com respostas de rede SIMULADAS para IBGE e Overpass: baixar, salvar, recarregar a página, desenhar, ligar/desligar camadas e tocar para ver o município. NÃO testado com os servidores reais nem em iPhone/Android.
+
+VERSÃO 3.5 — INTEGRIDADE DO BACKUP OFFLINE
+- A partir desta versão, novos backups JSON incluem resumo SHA-256 dos dados exportados.
+- Na restauração, o aplicativo confere o resumo antes de gravar qualquer registro; alterações acidentais ou corrupção detectável impedem a restauração.
+- Backups anteriores sem resumo SHA-256 continuam aceitos, com aviso explícito e validação estrutural existente.
+- O algoritmo de integridade detecta alterações/corrupção, mas não autentica a identidade de quem criou o arquivo.
+- Atualizados package.json, metadados PWA, título/rodapé e cache Service Worker para 3.5.0 / medsurvival-v35.
+- Nenhuma chave de armazenamento local, banco IndexedDB ou esquema de backup existente foi removido ou renomeado.
+- Os mapas GeoJSON continuam exigindo exportação individual; não são incluídos no backup geral.
+- Testes em aparelhos físicos e restauração real em iOS/Android ainda são necessários.
+
+MEDSURVIVAL 3.4 — CAMPO (09/11/2026)
+- field-campo.js: guia de fogo (6 técnicas), mais remédios improvisados, plantas por bioma (Amazônia, Cerrado, Caatinga, Pantanal, Mata Atlântica, Pampa) com botões, dicionário, tradutor de Morse (com som), guia de onde achar materiais e figura em cada item.
+- Barra de abas inferior: Manual, Biomas, Mapas, Ferramentas. A aba Mapas mostra ruas/rodovias (OpenStreetMap) ou satélite com estradas (Esri). EXIGE INTERNET; o GPS só é lido ao tocar em Minha posição.
+- Botão Economia (🔋) no topo: remove efeitos visuais; liga sozinho com bateria abaixo de 30% sem carregar. Sem GPS contínuo.
+- As figuras dos itens são ícones, não diagramas detalhados.
+- Cache: medsurvival-v34.
+
+MEDSURVIVAL 3.3 — OFICINA PÓS-APOCALÍPTICA (08/11/2026)
+- Novo arquivo field-oficina.js: 13 guias em 6 categorias (remédios de campo, energia, minérios e ouro, materiais, ferramentas, caça e pesca), com avisos de segurança.
+- Tela inicial: atalhos por categoria sob a busca, novos blocos de categoria e Assistente de campo offline.
+- ASSISTENTE: busca local por palavras-chave nos guias. NÃO é IA generativa. Uma IA de verdade no aparelho exige baixar um modelo (centenas de MB) uma vez e rodar via WebGPU/WASM ou módulo nativo; não vem embutida.
+- Tema visual pós-apocalíptico (ferrugem, cinza, faixa de perigo) no fim de styles.css. Cache atualizado para medsurvival-v33.
+- Não incluídos de propósito: armas de fogo, explosivos e outras armas improvisadas.
+
+MEDSURVIVAL 3.0 — CIVILIZATION FIELD ATLAS
+Manual offline de primeiros socorros, navegação e sobrevivência.
+Data do pacote: 08/11/2026 (3.0)
+
+FUNCIONALIDADES DE BACKUP INTRODUZIDAS NA VERSÃO 2.7
+- Backup JSON offline do diário, checklist, pontos GPS, trilha gravada e preferências de bússola/coordenadas.
+- Restauração com validação de formato, limites de tamanho e confirmação antes de substituir registros correspondentes.
+- Exportação e restauração não exigem conexão com a internet.
+- Mapas GeoJSON da biblioteca não entram no backup geral: exporte cada mapa separadamente na área Cartografia.
+- Atualização do cache offline para medsurvival-v27.
+
+HISTÓRICO DA VERSÃO 2.6
+O QUE ESTA VERSÃO ENTREGA
+- Aplicação web progressiva (PWA) responsiva para iPhone, Android e computador, quando publicada em HTTPS.
+- Interface em português, identidade tática de manual de campo e navegação responsiva.
+- Guias educativos incorporados ao aplicativo e pesquisa local sem chamadas de rede.
+- Primeiros socorros: hemorragia, queimaduras, fraturas, calor, hipotermia, acidentes com animais peçonhentos, RCP, engasgo, anafilaxia, convulsão, afogamento e choque.
+- Sobrevivência: isolamento, água, abrigo, fogo, plano STOP para pessoa perdida e higiene.
+- GPS local e bússola por sensor quando suportados pelo aparelho e navegador.
+- Biblioteca com múltiplos pacotes GeoJSON, armazenados no aparelho via IndexedDB.
+- Download dentro do aplicativo de limites mundiais de países (Natural Earth 1:110m), unidades da federação brasileiras e municípios do Ceará (IBGE), quando houver internet.
+- Seleção de mapa, visualização vetorial local, posição GPS sobre a área importada, exportação de cópia e remoção individual.
+- Migração compatível com o pacote de mapa único da versão 2.0.
+- Diário de campo, checklist, pesquisa e guias funcionam sem conexão após instalação/cache inicial.
+- Sem botão de emergência e sem transmissão automática de localização.
+
+MAPAS: O QUE ESTÁ PRONTO E O QUE NÃO ESTÁ
+- É possível baixar os três pacotes de referência pelo próprio app, importar outros pacotes GeoJSON, selecionar, visualizar offline e exportar cópias.
+- A importação aceita GeoJSON FeatureCollection, Feature e geometrias Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon e GeometryCollection.
+- Limite de importação: 30 MB por arquivo e até 50.000 elementos. Arquivos maiores ou muito complexos podem exigir divisão por região.
+- O pacote NÃO inclui cartas topográficas, limites estaduais brasileiros, ruas, trilhas, curvas de nível, elevação, roteamento ou navegação curva a curva pré-instalados. Os limites mundiais, estados brasileiros e municípios do Ceará são baixados pelo app sob demanda, com internet.
+- Download mundial: Natural Earth 1:110m, camada de limites de países, via GeoJSON. Download Brasil: malha das unidades da federação via API do IBGE. Download Ceará: malha municipal via API do IBGE. Os pacotes exigem conexão no momento do download e ficam guardados localmente depois.
+- Natural Earth oferece dados geográficos de pequena escala para visão geral; não é carta topográfica para navegação terrestre detalhada.
+- Um mapa importado só é útil para as camadas que realmente contém. O GPS não cria estradas, trilhas nem relevo ausentes no arquivo.
+- O renderizador mostra longitude/latitude em projeção simples. Não é adequado para medir distâncias, calcular áreas, planejar rotas ou navegação profissional.
+
+INSTALAÇÃO E PLATAFORMAS
+- PWA: hospede a pasta MEDSURVIVAL em HTTPS. Abra uma vez com internet e aguarde o cache inicial.
+- iPhone: abra no Safari, Compartilhar > Adicionar à Tela de Início. Permissões e recursos de sensores variam por versão do iOS.
+- Android: abra em navegador compatível e escolha Instalar aplicativo quando disponível.
+- Computador: use a opção Instalar no navegador compatível.
+- O app deve ser testado em modo avião depois da instalação/cache.
+- Para gerar projetos nativos: instale Node.js 20+, execute npm install, depois npm run native:add:android e/ou npm run native:add:ios; em seguida npm run native:sync. Abra os projetos com npm run native:android ou npm run native:ios.
+- Compilar iOS exige macOS com Xcode. Compilar Android exige Android Studio e SDK. O ZIP não contém projetos nativos já gerados, certificados, assinatura nem builds de loja.
+- Publicação na App Store e Google Play exige ambiente de desenvolvimento nativo, contas de desenvolvedor, política de privacidade, capturas de tela, testes e aprovação das lojas.
+
+ARMAZENAMENTO E PRIVACIDADE
+- Guias e interface ficam nos arquivos do aplicativo; mapas, diário e checklist ficam no armazenamento local do navegador/aparelho.
+- A biblioteca de mapas usa IndexedDB e tenta solicitar armazenamento persistente quando o navegador oferece suporte.
+- Limpar dados do site, desinstalar o app ou trocar de aparelho pode apagar dados locais. Exporte cópias dos mapas e mantenha backups do diário quando necessário.
+- A localização só é solicitada quando o usuário aciona GPS. A posição não é enviada a um servidor pelo aplicativo.
+- GPS pode funcionar sem internet, mas depende de permissão, hardware, céu aberto e recepção.
+- A bússola depende do sensor e pode sofrer interferência magnética; confirme direção com bússola física e referências do terreno.
+
+SEGURANÇA E LIMITES MÉDICOS
+- Conteúdo educativo e resumido. Não substitui treinamento prático, avaliação profissional ou protocolos locais.
+- Antes de uso público, todos os guias médicos precisam de revisão clínica formal por profissionais qualificados e revisão editorial de segurança.
+- RCP, desengasgo, anafilaxia, controle de hemorragias e outras técnicas exigem treinamento prático.
+- Não ensina preparar ou ingerir remédios com plantas silvestres. Não consuma plantas, fungos ou água de origem desconhecida sem tratamento adequado.
+- Em situação real, procure ajuda profissional assim que houver qualquer meio seguro disponível. O usuário solicitou não incluir botão de emergência; ele permanece ausente.
+
+TESTES TÉCNICOS EXECUTADOS NESTA ENTREGA
+- Verificação sintática de app.js e sw.js com Node.js.
+- Validação do manifesto JSON e capacitor.config.json.
+- Teste automatizado da validação GeoJSON com amostras de ponto, linha, polígono e GeometryCollection.
+- Não foi possível concluir teste visual em navegador nem teste físico em iPhone, Android ou computador neste ambiente.
+
+FONTES DE DADOS E REFERÊNCIA
+- Natural Earth: dados geográficos em domínio público (confirmar a licença do arquivo específico e os metadados da versão baixada): https://www.naturalearthdata.com/
+- IBGE: referência oficial para dados geográficos brasileiros: https://www.ibge.gov.br/
+- Ministério da Saúde: acidentes ofídicos: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/faq/faq
+- OMS: água segura: https://www.who.int/news-room/questions-and-answers/item/cholera-outbreaks
+
+Registro histórico: Versão 2.7 FIELD SYSTEM & DATA PROTECTION | 08/11/2026
+
+
+VERSÃO 2.2 — BOTÂNICA, CULTIVO E ACAMPAMENTO
+- Biblioteca offline com fichas ilustradas esquemáticas de plantas alimentícias cultivadas e espécies tóxicas comuns.
+- Alertas explícitos: ilustrações não são ferramenta de identificação; não consumir plantas silvestres por semelhança.
+- Guia de cultivo em passos, com higiene, água, substrato, manejo e colheita.
+- Guia de pequenos acampamentos com abrigo, cozinha, água, prevenção de incêndio e mínimo impacto.
+- Conteúdo temático original inspirado na abordagem multidisciplinar de The Book: The Ultimate Guide to Rebuilding Civilization, sem reproduzir o livro.
+- Nova biblioteca incluída no cache offline do Service Worker.
+
+
+VERSÃO 2.3 — INTEGRAÇÃO DO PACOTE FIELD BOTANY & CAMP
+- Esta entrega adota o pacote 2.2 FIELD BOTANY & CAMP como base integrada do MEDSURVIVAL.
+- Mantidos os módulos de botânica ilustrada, espécies tóxicas, cultivo, pequenos acampamentos e autossuficiência.
+- Mantidos os guias de primeiros socorros, sobrevivência, GPS, bússola, diário, checklist e biblioteca cartográfica GeoJSON.
+- Atualizados os metadados de versão, título da aplicação e identificador do cache offline para a versão 2.3.
+- Mantida a ausência de botão de emergência e de transmissão automática de localização.
+- Não foram adicionados mapas topográficos, rotas, trilhas ou dados de relevo que não existiam no pacote-base.
+- Testes técnicos de sintaxe JavaScript e validade dos arquivos JSON executados nesta integração.
+- Teste visual em navegador e teste físico em iPhone/Android continuam pendentes.
+
+
+VERSÃO 2.4 — CORREÇÕES DA REVISÃO DE 07/11/2026
+Corrigido:
+- Aviso "AGUARDANDO PACOTE CARTOGRÁFICO" ficava por cima do mapa já carregado (o CSS anulava o atributo hidden). Agora [hidden] sempre esconde o elemento.
+- Rolagem horizontal de 39 px no celular: uma regra para telas estreitas forçava largura 100% no input de arquivo escondido do GeoJSON.
+- Painel "Cartografia" do topo mostrava curvas de nível e uma mira inventadas, que pareciam um mapa real. Foram removidas; o painel agora diz "SEM DADOS DE TERRENO".
+- Mensagens de erro do download de mapas agora estão em português (antes aparecia "Failed to fetch"), incluindo falha de leitura do arquivo e falta de espaço no aparelho.
+Melhorado:
+- A pesquisa agora cobre também plantas, cultivo, acampamento e biblioteca de conhecimento, além dos guias. O resultado leva até a ficha, abre os detalhes e a destaca.
+- A pesquisa ignora acentos e maiúsculas ("agua" encontra "água") e aceita várias palavras ao mesmo tempo.
+- Cache do service worker: medsurvival-v24.
+Observações:
+- O índice da pesquisa é montado a partir do HTML da própria página; o conteúdo ainda não foi migrado para um arquivo de dados único.
+- Nada de conteúdo médico foi alterado nesta versão. A revisão clínica formal continua pendente.
+
+Testes desta versão (Chromium headless, tela de celular 390 px e desktop; 25 verificações, todas passaram):
+- Sem rolagem horizontal; aviso de mapa vazio some ao carregar e volta ao apagar.
+- Pesquisa por guia, planta, acampamento e cultivo, com e sem acento; resultado reabre ficha escondida por filtro.
+- Diário e checklist persistem; service worker v24 ativo; recarga offline, pesquisa offline e aviso de download sem internet.
+- Teste de mapa feito com um GeoJSON sintético, não com dados reais do IBGE ou Natural Earth.
+Ainda NÃO testado: downloads reais (exigem internet), bússola e GPS reais em aparelho, iPhone/Safari, Android.
+
+
+VERSÃO 2.5 — EXPANSÃO DE MANUAL E REGIÕES
+- Seletor de região com pacotes prontos para mundo, estados do Brasil e municípios do Ceará.
+- Capítulos expandidos de planejamento, leitura do terreno, abrigo, água, cozinha, higiene e desmontagem de acampamento.
+- Biblioteca “Da sobrevivência à autossuficiência” organizada em sete etapas e cinco níveis de progressão.
+- Interface com capítulos recolhíveis e melhor organização em telas pequenas.
+- Limitação mantida: mapas prontos são limites administrativos, não cartas topográficas nem navegação detalhada. Para relevo, trilhas, estradas e rotas, importar dados regionais oficiais adequados.
+
+
+VERSÃO 2.6 — INTERFACE POR ABAS, NAVEGAÇÃO E COMUNICAÇÃO
+Novo:
+- Navegação por abas (Início, Medicina, Plantas, Abrigo, Navegar, Mais) com sub-abas; cada assunto em sua tela.
+- Mapa interativo: arrastar, pinçar/rolar para zoom, botões + − ajustar e minha posição, grade de coordenadas, escala, toque para ver latitude/longitude/UTM e nome da área, marcar pontos.
+- Bússola detalhada: escala a cada 5°, rosa dos ventos de 16 pontos, rumo magnético e verdadeiro (declinação informada pelo usuário), rumo-alvo com indicação de quanto virar.
+- Coordenadas: graus decimais, GMS, GMM e UTM; precisão, altitude e velocidade; seguir ao vivo; pontos salvos com distância e rumo; trilha gravada; conversor de coordenadas.
+- Mapas prontos para baixar (uma vez, com internet): estados e regiões do Brasil, municípios de todos os 27 estados (IBGE), países, estados/províncias, rios, lagos e cidades (Natural Earth).
+- Guias de parto: parto iminente, recém-nascido, placenta e sangramento, sinais de alerta, kit de emergência.
+- Código Morse: tradutor, emissor (som, luz de tela, vibração), guia para aprender, treino de ouvido e dicionário completo.
+- 10 novas plantas (5 cultivadas, 5 tóxicas, incluindo aveloz e trombeteira).
+Corrigido:
+- Agulha da bússola apontava para o rumo do aparelho e não para o norte; agora o disco gira e o norte fica no lugar certo.
+- Android/Chrome: usa o sensor com referência magnética (deviceorientationabsolute); antes o rumo era relativo e errado. Leitura suavizada e corrigida para tela deitada.
+- Mapa não respondia a toque; painéis em branco removidos (cartografia ilustrativa, aviso sobre mapa vazio).
+- Dois pedidos de GPS por clique; o checklist podia falhar se o armazenamento estivesse bloqueado.
+- Versões inconsistentes entre título, rodapé e cache (agora 2.6 em todos).
+LIMITES DESTA VERSÃO (leia):
+- Mapas detalhados NÃO vêm embutidos: não havia acesso à internet ao montar o pacote, então os dados reais não puderam ser incluídos. Eles são baixados dentro do app (aba Navegar > Mapa). Nenhum pacote traz curvas de nível, ruas ou trilhas; para isso, importe GeoJSON oficial da área. Mapa raster/tiles offline não foi implementado.
+- Declinação magnética é informada manualmente. UTM está implementado; MGRS e Plus Codes não.
+- Guias de parto exigem revisão clínica formal antes de uso público. Não substituem curso prático nem pré-natal.
+- Os downloads de mapas, o GPS e a bússola reais não puderam ser testados neste ambiente (sem internet e sem sensores).
+
+
+VERSÃO 2.7 — BACKUP E PROTEÇÃO DE DADOS
+- Adicionada área Backup e restauração na aba Mais.
+- Backup inclui diário, checklist, pontos salvos, trilha GPS e preferências de rumo/unidade.
+- Restauração valida estrutura, campos permitidos, limites e coordenadas antes de gravar.
+- A restauração substitui somente as categorias presentes no arquivo após confirmação; faça backup atual antes se quiser preservar os dados locais.
+- Mapas armazenados no IndexedDB continuam com exportação individual própria.
+- Limite do arquivo de backup: 5 MB.
+
+VERSÃO 2.8 — CORREÇÃO DE CONTRASTE E LEGIBILIDADE
+- Corrigido o contraste dos cartões de conteúdo no modo escuro: superfícies que permanecem claras não recebem mais texto claro.
+- Padronizadas variáveis de tema para cartões, bordas, texto auxiliar e destaques.
+- Ajustadas cores de textos auxiliares em bússola, coordenadas, tabelas, listas de pontos e módulos de campo.
+- Mantido o tema claro e respeitadas as preferências claro/escuro do sistema.
+- Atualizados título, metadados, pacote e cache offline para 2.8.
+- A correção é visual/CSS; não altera os dados do diário, checklist, pontos ou mapas armazenados.
+- Testes automatizados de sintaxe e integridade do pacote executados. Teste visual em iPhone/Safari e Android ainda recomendado.
+
+
+VERSÃO 2.9 — ACESSIBILIDADE E SISTEMA DE TEMAS
+- Unificadas as variáveis de cor para texto, superfícies, bordas, texto auxiliar e foco.
+- Corrigidos campos de texto e seletores para acompanhar o tema claro/escuro, incluindo placeholders e opções.
+- Padronizadas superfícies de cartões, capítulos, listas e áreas de dados para evitar texto claro sobre fundo branco ou texto escuro sobre fundo escuro.
+- Reforçado o indicador de foco de teclado e adicionados ajustes para preferências de alto contraste e cores forçadas do sistema.
+- Mantidas as preferências claro/escuro do sistema; nenhuma opção manual ou transmissão de dados foi adicionada.
+- Atualizados título, pacote e cache offline para 2.9.
+- Nenhum dado local, guia médico, mapa ou procedimento de navegação foi alterado.
+
+TESTES EXECUTADOS NA VERSÃO 2.9
+- Verificação sintática de app.js, field-ui.js e sw.js com Node.js.
+- Validação dos arquivos package.json, manifest.webmanifest e capacitor.config.json.
+- Análise sintática da folha CSS e verificações automatizadas dos seletores de tema e acessibilidade adicionados.
+- Verificação de integridade de todos os arquivos do ZIP.
+- Verificação matemática de contraste das cores principais de texto e superfície: pares principais atendem WCAG AA para texto normal.
+- Teste visual real em Safari/iPhone e Android ainda pendente; não foi possível confirmar renderização física nem sensores neste ambiente.
+
+
+VERSÃO 3.0 — CIVILIZATION FIELD ATLAS
+- Adicionada seção Atlas de reconstrução civilizacional com oito módulos originais: água e infraestrutura hídrica; saneamento e saúde coletiva; agricultura; energia; construção e materiais; ofícios e fabricação; cartografia e comunicação; organização comunitária.
+- Cada módulo apresenta princípios, sequência inicial de estudo, riscos e limites técnicos. Conteúdo introdutório; não substitui projeto, licença, treinamento ou supervisão profissional.
+- Nova direção visual editorial: capa de caderno de campo, paleta de papel/oliva, tipografia serifada nos títulos, numeração por capítulos e cartões expansíveis, mantendo o tema escuro do sistema.
+- Conteúdo inspirado apenas na amplitude temática de livros de reconstrução civilizacional; não foram copiados textos, páginas, imagens ou diagramas protegidos.
+- Atualizados versão do pacote, metadados PWA, descrição e cache offline para medsurvival-v30.
+- Nenhuma chave de armazenamento local, banco IndexedDB ou estrutura de backup existente foi alterada. Diário, checklist, pontos GPS e mapas permanecem no armazenamento local do aparelho.
+- Sem botão de emergência, sem transmissão automática de localização e sem inclusão de dados cartográficos fictícios.
+
+TESTES EXECUTADOS NA VERSÃO 3.0
+- Verificação sintática JavaScript (app.js, field-library.js, field-ui.js e sw.js).
+- Validação JSON de package.json, manifest.webmanifest e capacitor.config.json.
+- Validação estrutural HTML e verificação dos oito módulos do Atlas.
+- Verificação de metadados e coerência da versão/cache.
+- Verificação de integridade do ZIP.
+- Testes físicos em iPhone/Safari, Android, sensores GPS/bússola e modo avião continuam pendentes.
+
+
+VERSÃO 3.1 — ATLAS ILUSTRADO
+- Nova seção "Atlas ilustrado": 7 lições com diagrama vetorial rotulado, legenda numerada, passo a passo, erros comuns e quando buscar ajuda. Medicina: controle de hemorragia (pressão, curativo, torniquete), RCP em adulto, engasgo e posição lateral de segurança. Navegar (aba Bússola): achar o sul pelo Cruzeiro do Sul. Abrigo: filtro de sedimentos em garrafa PET e abrigo de lona inclinada.
+- Design: cartões de lição com faixa dourada, títulos serifados, figuras em moldura de "papel", marcadores numerados e blocos de erros/ajuda; compatível com tema claro e escuro.
+- Corrigido: as seções "Atlas de reconstrução civilizacional" e "Backup e restauração" apareciam em todas as abas; agora o Atlas fica em Abrigo e o Backup em Mais > Diário.
+- Cache offline: medsurvival-v31, incluindo field-atlas.js. Nenhuma chave de armazenamento local foi alterada.
+LIMITES: os diagramas são esquemáticos (não substituem curso prático nem fotografias clínicas); conteúdo médico novo ainda precisa de revisão clínica formal; não foi feito teste visual em navegador nem em aparelho físico.
+
+
+VERSÃO 3.2 — ATLAS ILUSTRADO COMPLETO
+- Mais 4 lições ilustradas com diagrama rotulado, legenda numerada, passo a passo, erros comuns e quando buscar ajuda: tala improvisada de antebraço e punho; parto iminente com posição, apoio e primeiros minutos do bebê (pele com pele); anatomia da planta (o que observar antes de qualquer decisão); folhas, disposição e tipos. Total: 11 lições.
+- Dez guias antigos ganharam seções de detalhe (também pesquisáveis): queimaduras (graus, regra da palma, química e elétrica), fratura, picada de cobra (grupos de serpentes do Brasil), calor, hipotermia (estágios e casulo), choque, anafilaxia (sinais por sistema), perdido (regra dos 3 e sinalização), água (consumo e desinfecção química) e fogo.
+- Cache offline: medsurvival-v32. Nenhuma chave de armazenamento local foi alterada.
+LIMITES: diagramas esquemáticos; conteúdo médico novo precisa de revisão clínica formal; a dose de hipoclorito citada é orientação oficial comum e deve ser conferida no rótulo; sem teste visual em navegador ou aparelho físico.
+
+
+--- LIQUID GLASS (camada visual) ---
+O visual de vidro líquido está no final de styles.css, no bloco "v3.5 LIQUID GLASS". Para voltar ao visual anterior, apague esse bloco.
+- Desfoque (backdrop-filter) só em barra, abas, diálogos, painéis, botões e campos; listas longas usam vidro sem desfoque para poupar bateria.
+- Modo ECO, "reduzir transparência" e "alto contraste" do sistema trocam o vidro por superfícies quase opacas.
+- O cache do app agora é medsurvival-v35-glass-mapas: ao abrir online uma vez, o visual novo é instalado.
+
+--- MAPAS ESTILO ORGANIC MAPS ---
+A aba de mapas agora tem mapa em tela cheia com controles flutuantes de vidro: voltar e coordenadas no topo, seta azul de posição e zoom na direita, camadas Ruas/Satélite/Noite embaixo, régua de escala e ficha do ponto marcado (toque no mapa; botão Copiar coordenadas).
+Os tiles continuam vindo do OpenStreetMap/Esri pela internet. A camada Noite é o mapa de ruas com filtro escuro.
